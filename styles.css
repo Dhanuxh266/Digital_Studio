@@ -822,6 +822,335 @@ footer[id] {
   padding: 2rem;
 }
 
+/* =========================================================
+   SELECTED WORK VISUAL PREVIEWS
+   ========================================================= */
+.inspector-visual-stage {
+  width: 100%;
+  height: 176px;
+  background: radial-gradient(circle at 50% 35%, #181818 0%, #090909 85%);
+  border: 1px solid var(--line);
+  margin-bottom: 1.35rem;
+  padding: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- 01: Blush & Buff Live Browser + Mobile Overlay --- */
+.work-vis-browser {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 138px;
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.72);
+}
+
+.work-vis-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  background: #161616;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.work-vis-url {
+  flex: 1;
+  background: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.56rem;
+  color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.live-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5ef28c;
+  box-shadow: 0 0 6px #5ef28c;
+  flex-shrink: 0;
+}
+
+.work-vis-badge {
+  font-family: "Space Mono", monospace;
+  font-size: 0.5rem;
+  padding: 2px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--muted);
+}
+
+.work-vis-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 78%;
+}
+
+.vis-kicker {
+  font-family: "Space Mono", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: block;
+}
+
+.vis-heading {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin: 2px 0 4px;
+}
+
+.vis-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vis-bars span:first-child {
+  width: 85%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.vis-bars span:last-child {
+  width: 60%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.work-vis-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.vis-mini-tile {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vis-mini-tile span {
+  font-family: "Space Mono", monospace;
+  font-size: 0.46rem;
+  color: var(--muted);
+}
+
+.vis-mini-tile em {
+  font-style: normal;
+  font-family: "Space Mono", monospace;
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.work-vis-phone {
+  position: absolute;
+  right: 10px;
+  bottom: -4px;
+  width: 62px;
+  height: 94px;
+  background: #0a0a0a;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 8px 8px 0 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: -6px 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.phone-notch {
+  width: 20px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0 auto 3px;
+  border-radius: 2px;
+}
+
+.phone-line-lg {
+  width: 90%;
+  height: 6px;
+  background: var(--white);
+}
+
+.phone-line-sm {
+  width: 68%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.phone-btn {
+  margin-top: auto;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Space Mono", monospace;
+  font-size: 0.46rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 3px 0;
+}
+
+/* --- 02: Monochrome Card & QR Series --- */
+.work-vis-cards-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 136px;
+}
+
+.vis-print-card {
+  position: absolute;
+  width: 176px;
+  height: 102px;
+  border-radius: 5px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.vis-card-back {
+  top: 8px;
+  right: 12px;
+  background: #121212;
+  transform: rotate(4deg);
+}
+
+.vis-card-front {
+  bottom: 8px;
+  left: 12px;
+  background: linear-gradient(135deg, #2c2c2c 0%, #141414 48%, #242424 100%);
+  transform: rotate(-3deg);
+}
+
+.work-inspector:hover .vis-card-front {
+  transform: rotate(-1deg) translateY(-2px);
+}
+
+.work-inspector:hover .vis-card-back {
+  transform: rotate(2deg) translateY(-2px);
+}
+
+.vis-card-top,
+.vis-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.vis-card-headline {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--white);
+}
+
+.vis-qr-grid {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+  padding: 3px;
+  border: 1px solid var(--white);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.vis-qr-grid span {
+  background: var(--white);
+}
+
+.vis-qr-grid span:nth-child(2),
+.vis-qr-grid span:nth-child(5),
+.vis-qr-grid span:nth-child(8) {
+  background: transparent;
+}
+
+/* --- 03: Solo Web & Draft Architecture --- */
+.work-vis-arch {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.arch-node {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arch-node-highlight {
+  background: #181818;
+  border-color: var(--white);
+}
+
+.arch-tag {
+  font-family: "Space Mono", monospace;
+  font-size: 0.52rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.arch-node strong {
+  font-family: "Space Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+
+.arch-connector {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.52rem;
+  color: var(--muted);
+}
+
+.arch-line {
+  width: 1px;
+  height: 18px;
+  background: var(--white);
+}
+
 .inspector-top {
   display: flex;
   justify-content: space-between;

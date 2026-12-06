@@ -9,6 +9,7 @@ const STUDIO_WORK = [
     category: "WEB",
     domainLabel: "WEB PAGE • LIVE",
     format: "LIVE",
+    visualType: "web-live",
     subtitle: "Responsive Beauty Service Web Platform",
     description:
       "Live responsive web platform built with clean UI/UX, client-side validation, Content Security Policy (CSP), and direct customer contact integration.",
@@ -31,6 +32,7 @@ const STUDIO_WORK = [
     category: "CARD",
     domainLabel: "BUSINESS & PROMO CARDS",
     format: "PRINT / QR",
+    visualType: "card-series",
     subtitle: "Minimal Identity & Promotional Card Layouts",
     description:
       "High-contrast business and promotional card system engineered with balanced typography, clean print alignment, and QR code integration for direct URL access.",
@@ -52,6 +54,7 @@ const STUDIO_WORK = [
     category: "WEB",
     domainLabel: "WEB APPLICATION / PAGE",
     format: "SYSTEM",
+    visualType: "draft-arch",
     subtitle: "Interactive Dark-Theme Web System with Direct Email Drafts",
     description:
       "Minimal responsive web interface featuring floating glassmorphism navigation, mobile-friendly layout, and zero-backend email draft composition.",
@@ -73,6 +76,7 @@ let activeFilter = "ALL";
 let selectedService = DEFAULT_SERVICE;
 
 const workIndexList = document.getElementById("workIndexList");
+const inspectorVisual = document.getElementById("inspectorVisual");
 const inspectorIndex = document.getElementById("inspectorIndex");
 const inspectorDomain = document.getElementById("inspectorDomain");
 const inspectorTitle = document.getElementById("inspectorTitle");
@@ -104,11 +108,100 @@ function selectServiceAndScroll(serviceName) {
 }
 
 /* =========================================================
-   WORK INSPECTOR & TABLE
+   WORK INSPECTOR VISUALS & TABLE
    ========================================================= */
+function renderInspectorVisual(visualType) {
+  if (!inspectorVisual) return;
+
+  if (visualType === "web-live") {
+    inspectorVisual.innerHTML = `
+      <div class="work-vis-browser">
+        <div class="work-vis-bar">
+          <div class="safari-dots"><span></span><span></span><span></span></div>
+          <div class="work-vis-url">
+            <span class="live-pulse"></span>
+            <span>blush-and-buff.vercel.app</span>
+          </div>
+          <span class="work-vis-badge">CSP OK</span>
+        </div>
+        <div class="work-vis-body">
+          <div class="work-vis-hero">
+            <span class="vis-kicker">STUDIO BOOKING // LIVE</span>
+            <div class="vis-heading">BLUSH & BUFF</div>
+            <div class="vis-bars"><span></span><span></span></div>
+          </div>
+          <div class="work-vis-cards">
+            <div class="vis-mini-tile"><span>01</span><em>SKIN & CARE</em></div>
+            <div class="vis-mini-tile"><span>02</span><em>BOOK SLOT ↗</em></div>
+          </div>
+        </div>
+        <div class="work-vis-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-line-lg"></div>
+          <div class="phone-line-sm"></div>
+          <div class="phone-btn">BOOK</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (visualType === "card-series") {
+    inspectorVisual.innerHTML = `
+      <div class="work-vis-cards-stage">
+        <div class="vis-print-card vis-card-back">
+          <div class="vis-card-top">
+            <span>SCAN TO CONNECT</span>
+            <span>300 DPI</span>
+          </div>
+          <div class="vis-qr-grid">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <span class="vis-card-foot">HTTPS://DOMAIN.COM</span>
+        </div>
+
+        <div class="vis-print-card vis-card-front">
+          <div class="metallic-sheen"></div>
+          <div class="vis-card-top">
+            <span>STUDIO // PRINT</span>
+            <span>▪▪</span>
+          </div>
+          <div class="vis-card-headline">BUILDING WEB APPS<br/>THAT SCALE</div>
+          <div class="vis-card-foot">
+            <span>WEB • UI • QR</span>
+            <span>MUMBAI</span>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  inspectorVisual.innerHTML = `
+    <div class="work-vis-arch">
+      <div class="arch-node">
+        <span class="arch-tag">UI LAYER</span>
+        <strong>GLASS NAV + DARK GRID</strong>
+      </div>
+      <div class="arch-connector">
+        <span>CSP</span>
+        <div class="arch-line"></div>
+        <span>0-BACKEND</span>
+      </div>
+      <div class="arch-node arch-node-highlight">
+        <span class="arch-tag">ACTION ENGINE</span>
+        <strong>MAILTO:// DRAFT COMPOSER ↗</strong>
+      </div>
+    </div>
+  `;
+}
+
 function renderInspector(item) {
   if (!item) return;
 
+  renderInspectorVisual(item.visualType);
   inspectorIndex.textContent = item.index;
   inspectorDomain.textContent = item.domainLabel;
   inspectorTitle.textContent = item.name;
