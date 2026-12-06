@@ -436,6 +436,342 @@ footer[id] {
   background: var(--white);
   color: var(--black);
 }
+/* =========================================================
+   COMPACT 1:1 VISUAL BLOCKS & RUPEE PRICING TIERS
+   ========================================================= */
+.service-visual-stage {
+  width: 100%;
+  background: #090909;
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-square-box {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 35%, #191919 0%, #0b0b0b 85%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-corner-tag {
+  position: absolute;
+  bottom: 5px;
+  right: 6px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+/* --- 01: MacBook Upper-Left Corner + Safari Browser --- */
+.macbook-corner {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 156px;
+  height: 124px;
+  background: linear-gradient(145deg, #3c3c3c 0%, #1a1a1a 45%, #0e0e0e 100%);
+  border-top: 2px solid rgba(255, 255, 255, 0.42);
+  border-left: 2px solid rgba(255, 255, 255, 0.34);
+  border-top-left-radius: 11px;
+  padding: 6px 0 0 6px;
+  box-shadow: -4px 8px 18px rgba(0, 0, 0, 0.75);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .macbook-corner {
+  transform: translate(-2px, -2px);
+}
+
+.macbook-screen {
+  width: 100%;
+  height: 100%;
+  background: #0d0d0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-top-left-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.safari-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  background: #171717;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.safari-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.safari-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.safari-url {
+  flex: 1;
+  background: #090909;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  padding: 2px 5px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  color: #e6e6e6;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.safari-lock {
+  font-size: 0.45rem;
+  opacity: 0.8;
+}
+
+.safari-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.safari-pill {
+  width: 34px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.safari-title-line {
+  width: 82%;
+  height: 7px;
+  background: var(--white);
+}
+
+.safari-sub-line {
+  width: 60%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.safari-grid-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.safari-grid-mini span {
+  height: 28px;
+  background: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* --- 02: Metallic Business Card --- */
+.metallic-card {
+  position: relative;
+  width: 124px;
+  height: 74px;
+  border-radius: 5px;
+  padding: 8px 9px;
+  background: linear-gradient(
+    135deg,
+    #2f2f2f 0%,
+    #161616 36%,
+    #2b2b2b 54%,
+    #111111 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transform: rotate(-4deg);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover .metallic-card {
+  transform: rotate(0deg) scale(1.03);
+  border-color: var(--white);
+}
+
+.metallic-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 48%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.metallic-top,
+.metallic-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metallic-brand,
+.metallic-url {
+  font-family: "Space Mono", monospace;
+  font-size: 0.44rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.metallic-chip {
+  width: 11px;
+  height: 8px;
+  border-radius: 1.5px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #686868, #2b2b2b);
+}
+
+.metallic-name {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.metallic-role {
+  font-family: "Space Mono", monospace;
+  font-size: 0.4rem;
+  color: rgba(255, 255, 255, 0.62);
+  margin-top: 1px;
+}
+
+.metallic-qr {
+  width: 13px;
+  height: 13px;
+  padding: 1.5px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+}
+
+.metallic-qr span {
+  background: var(--white);
+}
+
+.metallic-qr span:nth-child(2) {
+  background: transparent;
+}
+
+/* --- 03: Overlapping Browser + Metallic Card Sync --- */
+.sync-browser-back {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  width: 108px;
+  height: 76px;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+.sync-browser-lines {
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sync-browser-lines span:first-child {
+  width: 72%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.sync-browser-lines span:last-child {
+  width: 48%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.sync-badge {
+  position: absolute;
+  top: 54px;
+  right: 12px;
+  z-index: 3;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Space Mono", monospace;
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 5px;
+  border: 1px solid var(--black);
+}
+
+.sync-card-front {
+  position: absolute;
+  bottom: 18px;
+  right: 12px;
+  z-index: 2;
+  width: 104px;
+  height: 60px;
+  padding: 6px 7px;
+  transform: rotate(3deg);
+}
+
+.service-card:hover .sync-card-front {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+/* --- Rupee Pricing Row --- */
+.service-price-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.85rem;
+  background: #0a0a0a;
+  border: 1px solid var(--line);
+}
+
+.price-label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.price-value {
+  font-family: "Space Mono", monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
 
 /* =========================================================
    SELECTED WORK INSPECTOR & TABLE
