@@ -1328,6 +1328,159 @@ footer[id] {
 }
 
 /* =========================================================
+   4-STEP WORKFLOW VISUAL MICRO-BLOCKS
+   ========================================================= */
+.process-visual {
+  height: 76px;
+  background: #090909;
+  border: 1px solid var(--line);
+  margin-bottom: 1.05rem;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pv-mail-box {
+  width: 100%;
+  max-width: 170px;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 0.45rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.pv-mail-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  color: var(--white);
+  letter-spacing: 0.06em;
+}
+
+.pv-mail-line {
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.pv-mail-line.short {
+  width: 68%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.pv-wire-frame {
+  width: 100%;
+  max-width: 170px;
+  height: 52px;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pv-wire-header {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.pv-wire-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 0.35rem;
+}
+
+.pv-wire-cols span {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pv-check-stage {
+  position: relative;
+  width: 100%;
+  max-width: 170px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pv-desktop-mini {
+  width: 96px;
+  height: 48px;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 3px;
+}
+
+.pv-mobile-mini {
+  width: 24px;
+  height: 42px;
+  margin-left: 6px;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 3px;
+}
+
+.pv-check-pill {
+  position: absolute;
+  bottom: 2px;
+  left: 6px;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  font-weight: 700;
+  padding: 1px 5px;
+}
+
+.pv-ship-stage {
+  width: 100%;
+  max-width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.pv-ship-core {
+  width: 100%;
+  text-align: center;
+  background: var(--white);
+  color: var(--black);
+  font-family: "Space Mono", monospace;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.4rem;
+}
+
+.pv-ship-branches {
+  display: flex;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.pv-ship-branches span {
+  flex: 1;
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.48rem;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #121212;
+  padding: 0.18rem 0.25rem;
+}
+
+
+/* =========================================================
    DIRECT EMAIL DRAFT BUILDER
    ========================================================= */
 .contact-layout {
