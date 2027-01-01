@@ -11,8 +11,8 @@
   --reveal-width: clamp(270px, 28vw, 370px);
   --footer-p: 0;
   --sun-glare: 0;
-  --hero-beam-shift: 0px;
-  --hero-beam-opacity: 1;
+  --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Mono", monospace;
 }
 
 *,
@@ -29,7 +29,31 @@ html {
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-mono);
+}
+
+h1,
+h2,
+h3,
+h4,
+strong,
+.brand,
+.hero-display,
+.display-md,
+.reveal-link,
+.pill-white-badge,
+.menu-pill-btn,
+.btn-solid,
+.btn-outline,
+.price-value,
+.inspector-title,
+.work-row-name,
+.direct-email-link,
+.draft-feedback,
+.footer-brand-name,
+.experience-wordmark,
+.modal-title {
+  font-family: var(--font-display);
 }
 
 body {
@@ -383,9 +407,9 @@ body.reveal-nav-open .pill-expanded-content {
   border-radius: 999px;
   background: var(--white);
   color: var(--black);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -404,9 +428,9 @@ body.reveal-nav-open .pill-expanded-content {
   border-radius: 999px;
   background: var(--white);
   color: var(--black);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   transition:
     width 0.32s ease,
@@ -557,10 +581,10 @@ body.reveal-nav-open .menu-pill-btn {
   justify-content: center;
   min-height: 46px;
   padding: 0.75rem 1.25rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid var(--white);
   transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
@@ -586,13 +610,13 @@ body.reveal-nav-open .menu-pill-btn {
 }
 
 /* =========================================================
-   HERO SECTION (CENTERED + 7-SHADE PRISM SUNLIGHT BEAM)
+   HERO SECTION (CURVED LIQUID GLASS CANVAS + 10% SUN SHIMMER)
    ========================================================= */
 .hero-stage {
   position: relative;
   min-height: 92vh;
   min-height: 92dvh;
-  background: radial-gradient(circle at 50% 35%, #151518 0%, #0a0a0c 58%, #070707 95%);
+  background: radial-gradient(circle at 50% 35%, #161619 0%, #0b0b0d 60%, #070707 95%);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: stretch;
@@ -600,102 +624,84 @@ body.reveal-nav-open .menu-pill-btn {
   overflow: hidden;
 }
 
-.hero-prism-rig {
+.hero-liquid-glass {
   position: absolute;
-  inset: 0;
+  inset: 14px 18px 18px;
+  border-radius: 42px 42px 56px 56px;
   pointer-events: none;
   z-index: 1;
-  opacity: var(--hero-beam-opacity, 1);
-  transition: opacity 0.12s linear;
-}
-
-/* Tiny Glowing Slit / Aperture Opening */
-.hero-prism-aperture {
-  position: absolute;
-  top: 22px;
-  left: 16%;
-  width: 26px;
-  height: 4px;
-  border-radius: 999px;
-  background: #ffffff;
+  overflow: hidden;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.015) 44%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 0 14px 4px rgba(255, 250, 236, 0.92),
-    0 0 38px 10px rgba(255, 214, 152, 0.52);
-  transform: translate3d(calc(var(--hero-beam-shift, 0px) * 0.2), 0, 0) rotate(-18deg);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -24px 60px rgba(0, 0, 0, 0.45),
+    0 28px 80px rgba(0, 0, 0, 0.58);
 }
 
-/* Refracting 7-Shade Conical Beam */
-.hero-prism-beam {
+/* Sculpted curved liquid meniscus dome inside the glass canvas */
+.liquid-glass-curve {
   position: absolute;
-  top: 20px;
-  left: 16%;
-  width: 82vw;
-  max-width: 1120px;
-  height: 95vh;
-  transform-origin: 0% 0%;
-  transform: translate3d(var(--hero-beam-shift, 0px), 0, 0) rotate(22deg);
-  clip-path: polygon(0% 0%, 100% 34%, 72% 100%);
-  filter: blur(26px);
-  mix-blend-mode: screen;
-  opacity: 0.72;
+  inset: -18% -12% 24%;
+  border-radius: 50% 50% 44% 44% / 36% 36% 64% 64%;
+  background: radial-gradient(
+    ellipse 72% 58% at 50% 34%,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
+    transparent 76%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transform: rotate(-3deg);
 }
 
-.prism-shade {
+/* Subtle liquid edge specular rim */
+.liquid-glass-rim {
   position: absolute;
   inset: 0;
-  clip-path: inherit;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 65% 24% at 32% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 22% at 78% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
 }
 
-.shade-1 {
-  background: linear-gradient(125deg, rgba(255, 252, 240, 0.62) 0%, transparent 62%);
-  transform: rotate(-7deg);
-}
-
-.shade-2 {
-  background: linear-gradient(125deg, rgba(255, 118, 96, 0.28) 8%, transparent 66%);
-  transform: rotate(-4deg);
-}
-
-.shade-3 {
-  background: linear-gradient(125deg, rgba(255, 174, 88, 0.3) 10%, transparent 68%);
-  transform: rotate(-1.5deg);
-}
-
-.shade-4 {
-  background: linear-gradient(125deg, rgba(255, 224, 118, 0.26) 12%, transparent 70%);
-  transform: rotate(1deg);
-}
-
-.shade-5 {
-  background: linear-gradient(125deg, rgba(124, 236, 174, 0.22) 14%, transparent 72%);
-  transform: rotate(3.5deg);
-}
-
-.shade-6 {
-  background: linear-gradient(125deg, rgba(108, 196, 255, 0.24) 16%, transparent 74%);
-  transform: rotate(6deg);
-}
-
-.shade-7 {
-  background: linear-gradient(125deg, rgba(164, 130, 255, 0.24) 18%, transparent 76%);
-  transform: rotate(8.5deg);
-}
-
-.hero-prism-glow {
+/* Subtle 10% Sunlight Shimmer across the curved liquid glass */
+.hero-sun-shimmer {
   position: absolute;
-  top: -120px;
-  left: 6%;
-  width: 540px;
-  height: 440px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 244, 220, 0.16) 0%, transparent 70%);
-  transform: translate3d(calc(var(--hero-beam-shift, 0px) * 0.4), 0, 0);
+  inset: -25%;
+  opacity: 0.1;
+  background:
+    radial-gradient(ellipse 52% 38% at 76% 18%, rgba(255, 232, 188, 0.95) 0%, rgba(255, 178, 102, 0.45) 38%, transparent 72%),
+    linear-gradient(122deg, transparent 28%, rgba(255, 242, 214, 0.85) 49%, rgba(255, 198, 134, 0.45) 55%, transparent 72%);
+  filter: blur(18px);
+  animation: liquidSunShimmer 12s ease-in-out infinite alternate;
+}
+
+@keyframes liquidSunShimmer {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(-2deg);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(1deg);
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(-2%, 3%, 0) rotate(2deg);
+    opacity: 0.09;
+  }
 }
 
 .hero-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, transparent 30%, #070707 95%);
+  background: radial-gradient(circle at 50% 45%, transparent 34%, #070707 96%);
   pointer-events: none;
 }
 
@@ -703,7 +709,7 @@ body.reveal-nav-open .menu-pill-btn {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -721,10 +727,11 @@ body.reveal-nav-open .menu-pill-btn {
 }
 
 .hero-display {
-  font-size: clamp(2.3rem, 5.4vw, 4.95rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--white);
   max-width: 1040px;
@@ -742,8 +749,9 @@ body.reveal-nav-open .menu-pill-btn {
 }
 
 .hero-subcopy {
+  font-family: var(--font-mono);
   color: #cfcfcf;
-  font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+  font-size: clamp(0.72rem, 0.92vw, 0.84rem);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -884,14 +892,14 @@ html.js-reveal-ready .scroll-reveal-section.is-section-revealed .process-step:nt
 .service-flip-card {
   perspective: 1200px;
   cursor: pointer;
-  min-height: 365px;
+  min-height: 405px;
 }
 
 .service-flip-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 365px;
+  min-height: 405px;
   transform-style: preserve-3d;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -952,19 +960,30 @@ html.js-reveal-ready .scroll-reveal-section.is-section-revealed .process-step:nt
   background: rgba(255, 255, 255, 0.04);
 }
 
-.service-front-meta h3,
+.service-front-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--white);
+  margin-bottom: 0.42rem;
+}
+
+.service-front-oneliner {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
 .service-back-top h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--white);
-}
-
-.service-front-meta h3 {
-  margin-bottom: 0.75rem;
-}
-
-.service-back-top h3 {
   margin: 0.6rem 0 0.55rem;
 }
 

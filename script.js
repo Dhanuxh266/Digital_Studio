@@ -615,21 +615,7 @@ if (copyEmailChipBtn) {
   });
 }
 
-/* =========================================================
-   HERO 7-SHADE PRISM SUNLIGHT BEAM MOTION & VANISH
-   ========================================================= */
 const heroStage = document.getElementById("top");
-
-function updateHeroPrismBeam() {
-  if (!heroStage) return;
-  const heroH = Math.max(400, heroStage.offsetHeight);
-  const progress = Math.max(0, Math.min(1, window.scrollY / (heroH * 0.72)));
-  const shiftPx = progress * 160;
-  const opacity = Math.max(0, 1 - progress * 1.15);
-
-  document.documentElement.style.setProperty("--hero-beam-shift", `${shiftPx.toFixed(1)}px`);
-  document.documentElement.style.setProperty("--hero-beam-opacity", opacity.toFixed(3));
-}
 
 /* =========================================================
    REVEAL NAVIGATION & UNIFORM-FONT 3-PART PILL
@@ -1136,7 +1122,6 @@ if (sheetCopyEmailBtn) {
    GLOBAL EVENTS & INIT
    ========================================================= */
 function handleScrollTick() {
-  updateHeroPrismBeam();
   updateSectionSlideReveals();
   updateActiveSectionIndicators();
   updatePillModeOnScroll();
@@ -1154,7 +1139,6 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("scroll", handleScrollTick, { passive: true });
 window.addEventListener("resize", () => {
-  updateHeroPrismBeam();
   updateSectionSlideReveals();
   updatePillModeOnScroll();
   checkInterludeOnScroll();
