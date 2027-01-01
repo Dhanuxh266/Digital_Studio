@@ -474,10 +474,20 @@ const processSection = document.getElementById("process");
 const processGrid = document.getElementById("processGrid");
 const processSteps = document.querySelectorAll(".process-step");
 
+function closeAllProcessSteps() {
+  processSteps.forEach((s) => {
+    s.classList.remove("is-active");
+    if (document.activeElement === s) {
+      s.blur();
+    }
+  });
+  syncProcessFocusState();
+}
+
 function syncProcessFocusState() {
   if (!processGrid || !processSection) return;
   const anyActive = Array.from(processSteps).some(
-    (step) => step.matches(":hover") || step.matches(":focus-within") || step.classList.contains("is-active")
+    (step) => step.matches(":hover") || step.classList.contains("is-active")
   );
   processGrid.classList.toggle("has-active-step", anyActive);
   processSection.classList.toggle("has-step-focus", anyActive);
@@ -486,16 +496,32 @@ function syncProcessFocusState() {
 processSteps.forEach((step) => {
   step.addEventListener("mouseenter", syncProcessFocusState);
   step.addEventListener("mouseleave", syncProcessFocusState);
-  step.addEventListener("focusin", syncProcessFocusState);
-  step.addEventListener("focusout", syncProcessFocusState);
-  step.addEventListener("click", () => {
+  step.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      step.click();
+    }
+  });
+  step.addEventListener("click", (e) => {
+    e.stopPropagation();
     const wasActive = step.classList.contains("is-active");
-    processSteps.forEach((s) => s.classList.remove("is-active"));
-    if (!wasActive) {
+    processSteps.forEach((s) => {
+      if (s !== step) s.classList.remove("is-active");
+    });
+    if (wasActive) {
+      step.classList.remove("is-active");
+      step.blur();
+    } else {
       step.classList.add("is-active");
     }
     syncProcessFocusState();
   });
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".process-step")) {
+    closeAllProcessSteps();
+  }
 });
 
 /* =========================================================
@@ -900,11 +926,11 @@ function animateFooterTo(target, duration = 840) {
   }
 
   const startTime = performance.now();
-  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
 
   function step(now) {
     const t = clamp01((now - startTime) / duration);
-    currentFooterP = startP + delta * easeOutCubic(t);
+    currentFooterP = startP + delta * easeOutQuint(t);
     applyFooterVars();
 
     if (t < 1) {
@@ -1129,13 +1155,22 @@ if (sheetCopyEmailBtn) {
 }
 
 /* =========================================================
-   GLOBAL EVENTS & INIT
+   GLOBAL EVENTS & INIT (rAF-THROTTLED FOR SILKY SCROLL)
    ========================================================= */
+let scrollTickRaf = null;
+
 function handleScrollTick() {
+  scrollTickRaf = null;
   updateSectionSlideReveals();
   updateActiveSectionIndicators();
   updatePillModeOnScroll();
   checkInterludeOnScroll();
+}
+
+function scheduleScrollTick() {
+  if (!scrollTickRaf) {
+    scrollTickRaf = requestAnimationFrame(handleScrollTick);
+  }
 }
 
 document.addEventListener("keydown", (e) => {
@@ -1143,16 +1178,13 @@ document.addEventListener("keydown", (e) => {
     if (isRevealNavOpen) {
       setRevealNavState(false);
     }
+    closeAllProcessSteps();
     closePreviewModal();
   }
 });
 
-window.addEventListener("scroll", handleScrollTick, { passive: true });
-window.addEventListener("resize", () => {
-  updateSectionSlideReveals();
-  updatePillModeOnScroll();
-  checkInterludeOnScroll();
-}, { passive: true });
+window.addEventListener("scroll", scheduleScrollTick, { passive: true });
+window.addEventListener("resize", scheduleScrollTick, { passive: true });
 
 handleScrollTick();
 renderWorkTable();
