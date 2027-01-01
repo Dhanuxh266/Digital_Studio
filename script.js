@@ -862,6 +862,7 @@ let currentFooterP = 0;
 let footerTweenRaf = null;
 let bypassInterludeUntil = 0;
 let lastTouchY = null;
+let lastScrollYTrack = window.scrollY;
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -988,8 +989,17 @@ function dismissFooterInOneScrollUp() {
 }
 
 function checkInterludeOnScroll() {
+  const currentY = window.scrollY;
+  const scrolledUpDelta = lastScrollYTrack - currentY;
+  lastScrollYTrack = currentY;
+
   if (!experienceInterlude) return;
   if (Date.now() < bypassInterludeUntil) return;
+
+  if (interludePhase === "FOOTER_OPEN" && scrolledUpDelta > 8) {
+    dismissFooterInOneScrollUp();
+    return;
+  }
 
   const visibleRatio = getInterludeVisibleRatio();
 
