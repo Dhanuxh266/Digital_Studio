@@ -574,17 +574,15 @@
         </div>
       </section>
 
-      <!-- Horizon Reveal Buffer (Provides scrollable room so #contact sits cleanly above the slide-up glass sheet while background blurs behind it) -->
-      <section class="footer-horizon-stage" id="footerAnchor" aria-label="Studio horizon">
-        <div class="horizon-backdrop-art" aria-hidden="true">
-          <div class="horizon-wordmark">DHANUSH PALLAN</div>
-          <p class="horizon-caption mono-label">WEB APPLICATIONS · POS & AUTOMATION · QR PRINT SYSTEMS</p>
-        </div>
-      </section>
+      <!-- Horizon Buffer (Provides smooth scroll travel so footer sheet rises over #contact) -->
+      <section class="footer-horizon-stage" id="footerAnchor" aria-label="Studio horizon"></section>
     </main>
   </div>
 
-  <!-- Frosted Glass Monochrome Footer Sheet (Scroll-scrubbed slide-up & bleed) -->
+  <!-- Full-Screen Corner Sunlight Glare (Activates once >= 75% of footer is scrolled up) -->
+  <div class="sunlight-fullscreen-glare" id="sunlightGlare" aria-hidden="true"></div>
+
+  <!-- Minimalist Frosted Glass Footer Sheet (Slides up blurring #contact behind it) -->
   <footer
     class="glass-footer-sheet"
     id="glassFooterSheet"
@@ -594,112 +592,143 @@
     <div class="sheet-backdrop-veil" aria-hidden="true"></div>
 
     <div class="ocean-glass-tile" id="oceanGlassTile">
-      <div class="ocean-shimmer-horizon" aria-hidden="true"></div>
-      <div class="ocean-shimmer-caustics" aria-hidden="true"></div>
-      <div class="ocean-pointer-glint" id="oceanPointerGlint" aria-hidden="true"></div>
+      <!-- Corner Sunlight Hit & Diagonal Glass Specular Streak -->
+      <div class="sheet-sun-corner" aria-hidden="true"></div>
+      <div class="sheet-sun-beam" aria-hidden="true"></div>
 
-      <button
-        type="button"
-        class="sheet-handle-btn"
-        id="sheetHandleBtn"
-        aria-label="Toggle footer sheet"
-      >
-        <span class="sheet-handle-bar" aria-hidden="true"></span>
-      </button>
-
-      <div class="ocean-sheet-inner">
-        <div class="ocean-sheet-top">
-          <div class="ocean-brand-cluster">
-            <span class="ocean-brand-title">DHANUSH PALLAN</span>
-            <span class="ocean-live-pill">
-              <span class="ocean-live-dot" aria-hidden="true"></span>
-              <span id="studioLiveClock">AVAILABLE · MUMBAI</span>
+      <div class="footer-sheet-top">
+        <!-- Top-Left Brand + Subtitle + 3 Minimal Icon Squares -->
+        <div class="footer-brand-block">
+          <a href="#top" class="footer-brand-row" id="footerBrandTop">
+            <span class="footer-logo-mark" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
             </span>
-          </div>
+            <span class="footer-brand-name">Dhanush Pallan</span>
+          </a>
+          <p class="footer-brand-sub">Web apps, pages &amp; cards</p>
 
-          <div class="ocean-top-actions">
-            <a href="#contact" class="ocean-living-btn ocean-living-primary" id="sheetDraftJump">
-              START EMAIL DRAFT <span>↗</span>
+          <div class="footer-social-row">
+            <a
+              href="https://github.com/Dhanuxh266"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-sq"
+              aria-label="GitHub"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+              </svg>
             </a>
-            <button type="button" class="ocean-living-btn" id="sheetCopyEmailBtn">
-              COPY EMAIL
-            </button>
-            <button type="button" class="ocean-living-btn ocean-hide-btn" id="sheetHideBtn">
-              MINIMIZE ▾
-            </button>
+            <a
+              href="https://www.linkedin.com/in/dhanush-pallan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-icon-sq"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a
+              href="mailto:dhanushstn266@gmail.com"
+              class="footer-icon-sq"
+              aria-label="Email Studio"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3.5 7l8.5 6 8.5-6" />
+              </svg>
+            </a>
           </div>
         </div>
 
-        <div class="ocean-links-grid">
-          <div class="ocean-link-col">
-            <span class="ocean-col-title">FEATURED DEPLOYMENTS</span>
-            <div class="ocean-link-list">
-              <div class="ocean-project-pair">
-                <a href="https://retailer-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
-                  FreshMart Live ↗
-                </a>
-                <a href="https://github.com/Dhanuxh266/Retailer_Website" target="_blank" rel="noopener noreferrer" class="ocean-chip-sub">
-                  GitHub ↗
-                </a>
-              </div>
-              <div class="ocean-project-pair">
-                <a href="https://ironpulse-gym-fitness.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
-                  IronPulse Live ↗
-                </a>
-                <a href="https://github.com/Dhanuxh266/gym_pulse_setup" target="_blank" rel="noopener noreferrer" class="ocean-chip-sub">
-                  GitHub ↗
-                </a>
-              </div>
-              <div class="ocean-project-pair">
-                <a href="https://blush-and-buff.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
-                  Blush & Buff Live ↗
-                </a>
-              </div>
-            </div>
+        <!-- Top-Right 3 Minimal Columns (Matching Reference Structure) -->
+        <div class="footer-columns">
+          <div class="footer-col">
+            <span class="footer-col-heading">Studio</span>
+            <a href="#top" class="footer-col-link">Overview</a>
+            <a href="#services" class="footer-col-link">Services</a>
+            <a href="#work" class="footer-col-link">Selected Work</a>
+            <a href="#process" class="footer-col-link">Process</a>
+            <a href="#contact" class="footer-col-link" id="sheetDraftJump">Email Draft</a>
           </div>
 
-          <div class="ocean-link-col">
-            <span class="ocean-col-title">SECTIONS</span>
-            <div class="ocean-nav-pills">
-              <a href="#top" class="ocean-nav-pill">Overview</a>
-              <a href="#services" class="ocean-nav-pill">Services</a>
-              <a href="#work" class="ocean-nav-pill">Selected Work</a>
-              <a href="#process" class="ocean-nav-pill">Process</a>
-              <a href="#contact" class="ocean-nav-pill">Contact</a>
-            </div>
+          <div class="footer-col">
+            <span class="footer-col-heading">Projects</span>
+            <a href="https://retailer-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-col-link">FreshMart</a>
+            <a href="https://github.com/Dhanuxh266/Retailer_Website" target="_blank" rel="noopener noreferrer" class="footer-col-link">FreshMart Repo</a>
+            <a href="https://ironpulse-gym-fitness.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-col-link">IronPulse</a>
+            <a href="https://github.com/Dhanuxh266/gym_pulse_setup" target="_blank" rel="noopener noreferrer" class="footer-col-link">IronPulse Repo</a>
+            <a href="https://blush-and-buff.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-col-link">Blush &amp; Buff</a>
           </div>
 
-          <div class="ocean-link-col">
-            <span class="ocean-col-title">DIRECT & PROFILES</span>
-            <div class="ocean-nav-pills">
-              <a href="https://dhanush266.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">Full Portfolio ↗</a>
-              <a href="https://github.com/Dhanuxh266" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/dhanush-pallan" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">LinkedIn ↗</a>
-              <a href="mailto:dhanushstn266@gmail.com" class="ocean-nav-pill">dhanushstn266@gmail.com</a>
-            </div>
+          <div class="footer-col">
+            <span class="footer-col-heading">Connect</span>
+            <a href="https://dhanush266.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-col-link">Full Portfolio</a>
+            <button type="button" class="footer-col-link" id="sheetCopyEmailBtn">Copy Email</button>
+            <a href="#top" class="footer-col-link" id="sheetBackToTop">Back to Top</a>
+            <span class="footer-copy-note" id="sheetCopyStatus" aria-live="polite"></span>
           </div>
         </div>
+      </div>
 
-        <div class="ocean-sheet-bottom">
-          <span>© 2027 DHANUSH PALLAN — WEB APPLICATIONS, WEB PAGES & CARD DESIGN</span>
-          <span class="ocean-copy-status" id="sheetCopyStatus" aria-live="polite"></span>
-          <a href="#top" class="ocean-top-link" id="sheetBackToTop">[ BACK TO TOP ↑ ]</a>
+      <!-- Bottom Sunset Ocean Stage with "experience" submerged 20% in orange sunlit waves -->
+      <div class="footer-ocean-stage">
+        <div class="ocean-sunset-sky" aria-hidden="true"></div>
+
+        <!-- Back distant wave -->
+        <svg class="ocean-wave-svg ocean-wave-back" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffd5a6" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#f79b59" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#waveBackGrad)" d="M0,115 C180,68 340,148 540,104 C740,60 920,142 1140,94 C1290,62 1380,92 1440,86 L1440,220 L0,220 Z" />
+        </svg>
+
+        <!-- "experience" wordmark submerged ~20% behind foreground waves -->
+        <div class="experience-wordmark" aria-hidden="true">experience</div>
+
+        <!-- Mid evening orange sunlight wave -->
+        <svg class="ocean-wave-svg ocean-wave-mid" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveMidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffbe7d" stop-opacity="0.82" />
+              <stop offset="50%" stop-color="#f68344" stop-opacity="0.86" />
+              <stop offset="100%" stop-color="#ffcf96" stop-opacity="0.82" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#waveMidGrad)" d="M0,144 C190,108 380,170 610,126 C840,84 1020,162 1240,118 C1340,98 1400,116 1440,124 L1440,220 L0,220 Z" />
+        </svg>
+
+        <!-- Front sunlit ocean wave crest (covers bottom ~20% of "experience") -->
+        <svg class="ocean-wave-svg ocean-wave-front" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="waveFrontGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffb169" stop-opacity="0.92" />
+              <stop offset="48%" stop-color="#eb6d34" stop-opacity="0.94" />
+              <stop offset="100%" stop-color="#ffca8c" stop-opacity="0.94" />
+            </linearGradient>
+            <linearGradient id="waveCrestHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fff3e0" stop-opacity="0.35" />
+              <stop offset="72%" stop-color="#fff1d6" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#waveFrontGrad)" d="M0,156 C210,124 390,178 640,146 C870,116 1080,178 1280,136 C1365,118 1412,130 1440,138 L1440,220 L0,220 Z" />
+          <path fill="none" stroke="url(#waveCrestHighlight)" stroke-width="2.5" d="M0,156 C210,124 390,178 640,146 C870,116 1080,178 1280,136 C1365,118 1412,130 1440,138" />
+        </svg>
+
+        <div class="footer-legal-strip">
+          <span>© 2027 DHANUSH PALLAN</span>
         </div>
       </div>
     </div>
   </footer>
-
-  <!-- Re-summon Pill (Shown when user minimizes the glass sheet at the bottom) -->
-  <button
-    type="button"
-    class="footer-summon-pill"
-    id="footerSummonPill"
-    aria-label="Open frosted glass studio footer"
-    hidden
-  >
-    <span class="ocean-live-dot" aria-hidden="true"></span>
-    <span>OPEN STUDIO SHEET ↑</span>
-  </button>
 
   <!-- Interactive Spec & Card Preview Modal -->
   <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>

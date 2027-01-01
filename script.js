@@ -725,23 +725,16 @@ function updatePillModeOnScroll() {
 }
 
 /* =========================================================
-   SCROLL-SPEED SCRUBBED MONOCHROME GLASS FOOTER SHEET
+   SCROLL-SPEED SCRUBBED GLASS FOOTER & 75% SUNLIGHT GLARE
    ========================================================= */
 const glassFooterSheet = document.getElementById("glassFooterSheet");
-const oceanGlassTile = document.getElementById("oceanGlassTile");
-const oceanPointerGlint = document.getElementById("oceanPointerGlint");
-const sheetHideBtn = document.getElementById("sheetHideBtn");
-const sheetHandleBtn = document.getElementById("sheetHandleBtn");
-const footerSummonPill = document.getElementById("footerSummonPill");
+const sunlightGlare = document.getElementById("sunlightGlare");
 const sheetCopyEmailBtn = document.getElementById("sheetCopyEmailBtn");
 const sheetCopyStatus = document.getElementById("sheetCopyStatus");
 const sheetBackToTop = document.getElementById("sheetBackToTop");
-const sheetDraftJump = document.getElementById("sheetDraftJump");
+const footerBrandTop = document.getElementById("footerBrandTop");
 const footerAnchor = document.getElementById("footerAnchor");
-const studioLiveClock = document.getElementById("studioLiveClock");
 
-let isSheetDismissed = false;
-let isInFooterZone = false;
 let targetFooterP = 0;
 let currentFooterP = 0;
 let targetScrollVel = 0;
@@ -755,26 +748,29 @@ function clamp01(v) {
 }
 
 function applyFooterVars() {
+  // Sun glare triggers once >= 75% of the footer sheet is scrolled up
+  const sunGlare = clamp01((currentFooterP - 0.75) / 0.25);
+
   document.documentElement.style.setProperty("--footer-p", currentFooterP.toFixed(4));
   document.documentElement.style.setProperty("--scroll-vel", currentScrollVel.toFixed(4));
+  document.documentElement.style.setProperty("--sun-glare", sunGlare.toFixed(4));
 
   const visible = currentFooterP > 0.03;
   if (glassFooterSheet) {
     glassFooterSheet.classList.toggle("sheet-visible", visible);
     glassFooterSheet.setAttribute("aria-hidden", String(!visible));
   }
-  document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
-
-  if (footerSummonPill) {
-    footerSummonPill.hidden = !(isInFooterZone && isSheetDismissed);
+  if (sunlightGlare) {
+    sunlightGlare.classList.toggle("is-glaring", sunGlare > 0.01);
   }
+  document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
 }
 
 function tickFooterAnimation() {
   const diffP = targetFooterP - currentFooterP;
   const diffV = targetScrollVel - currentScrollVel;
-  // Faster scroll speed increases responsiveness of the slide & bleed
-  const speedBoost = 0.18 + currentScrollVel * 0.22;
+  // Faster scroll speed increases responsiveness of slide, blur, and glare
+  const speedBoost = 0.2 + currentScrollVel * 0.24;
 
   currentFooterP += diffP * speedBoost;
   currentScrollVel += diffV * 0.16;
@@ -803,7 +799,7 @@ function updateFooterScrubOnScroll() {
   const dt = Math.max(8, now - prevScrollTime);
   const currentY = window.scrollY;
   const dy = currentY - prevScrollY;
-  const velocity = Math.abs(dy) / dt; // px per ms
+  const velocity = Math.abs(dy) / dt;
 
   prevScrollY = currentY;
   prevScrollTime = now;
@@ -814,76 +810,29 @@ function updateFooterScrubOnScroll() {
     1,
     document.documentElement.scrollHeight - window.innerHeight
   );
-  const anchorHeight = footerAnchor ? footerAnchor.offsetHeight : 380;
-  const revealSpan = Math.max(260, anchorHeight * 0.92);
+  const anchorHeight = footerAnchor ? footerAnchor.offsetHeight : 540;
+  const revealSpan = Math.max(300, anchorHeight * 0.72);
   const revealStart = Math.max(0, docMaxScroll - revealSpan);
 
-  const rawProgress = clamp01((currentY - revealStart) / Math.max(1, docMaxScroll - revealStart));
-  isInFooterZone = rawProgress > 0.02;
-
-  if (!isInFooterZone) {
-    isSheetDismissed = false;
-  }
-
-  targetFooterP = isSheetDismissed ? 0 : rawProgress;
+  targetFooterP = clamp01((currentY - revealStart) / Math.max(1, docMaxScroll - revealStart));
   ensureFooterTick();
 }
 
-if (sheetHideBtn) {
-  sheetHideBtn.addEventListener("click", () => {
-    isSheetDismissed = true;
-    targetFooterP = 0;
-    ensureFooterTick();
-  });
-}
-
-if (sheetHandleBtn) {
-  sheetHandleBtn.addEventListener("click", () => {
-    isSheetDismissed = true;
-    targetFooterP = 0;
-    ensureFooterTick();
-  });
-}
-
-if (footerSummonPill) {
-  footerSummonPill.addEventListener("click", () => {
-    isSheetDismissed = false;
-    targetFooterP = 1;
-    ensureFooterTick();
-  });
-}
-
-if (sheetBackToTop) {
-  sheetBackToTop.addEventListener("click", (e) => {
+[sheetBackToTop, footerBrandTop].forEach((el) => {
+  if (!el) return;
+  el.addEventListener("click", (e) => {
     e.preventDefault();
-    isSheetDismissed = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}
+});
 
-if (sheetDraftJump) {
-  sheetDraftJump.addEventListener("click", (e) => {
-    e.preventDefault();
-    const contactEl = document.getElementById("contact");
-    isSheetDismissed = true;
-    targetFooterP = 0;
-    ensureFooterTick();
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
-    }
-  });
-}
-
-document.querySelectorAll(".ocean-nav-pill[href^='#']").forEach((link) => {
+document.querySelectorAll(".footer-col-link[href^='#']").forEach((link) => {
   link.addEventListener("click", (e) => {
     const targetId = link.getAttribute("href");
-    if (!targetId) return;
+    if (!targetId || targetId === "#top") return;
     const targetEl = document.querySelector(targetId);
     if (targetEl) {
       e.preventDefault();
-      isSheetDismissed = true;
-      targetFooterP = 0;
-      ensureFooterTick();
       targetEl.scrollIntoView({ behavior: "smooth" });
     }
   });
@@ -893,7 +842,7 @@ if (sheetCopyEmailBtn) {
   sheetCopyEmailBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(STUDIO_EMAIL);
-      if (sheetCopyStatus) sheetCopyStatus.textContent = "EMAIL COPIED TO CLIPBOARD";
+      if (sheetCopyStatus) sheetCopyStatus.textContent = "Email copied";
     } catch {
       if (sheetCopyStatus) sheetCopyStatus.textContent = STUDIO_EMAIL;
     }
@@ -901,36 +850,6 @@ if (sheetCopyEmailBtn) {
       if (sheetCopyStatus) sheetCopyStatus.textContent = "";
     }, 3000);
   });
-}
-
-if (oceanGlassTile && oceanPointerGlint) {
-  oceanGlassTile.addEventListener("pointermove", (e) => {
-    const rect = oceanGlassTile.getBoundingClientRect();
-    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-    oceanGlassTile.style.setProperty("--ocean-mx", `${xPct.toFixed(1)}%`);
-    oceanGlassTile.style.setProperty("--ocean-my", `${yPct.toFixed(1)}%`);
-    oceanPointerGlint.classList.add("is-active");
-  });
-
-  oceanGlassTile.addEventListener("pointerleave", () => {
-    oceanPointerGlint.classList.remove("is-active");
-  });
-}
-
-function updateStudioLiveClock() {
-  if (!studioLiveClock) return;
-  try {
-    const formatter = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    });
-    studioLiveClock.textContent = `AVAILABLE · MUMBAI ${formatter.format(new Date())} IST`;
-  } catch {
-    studioLiveClock.textContent = "AVAILABLE · MUMBAI";
-  }
 }
 
 /* =========================================================
@@ -957,7 +876,5 @@ window.addEventListener("resize", () => {
   updateFooterScrubOnScroll();
 }, { passive: true });
 
-updateStudioLiveClock();
-setInterval(updateStudioLiveClock, 30000);
 handleScrollTick();
 renderWorkTable();
