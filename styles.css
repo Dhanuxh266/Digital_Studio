@@ -40,7 +40,8 @@ body {
 }
 
 body.modal-open,
-body.reveal-nav-open {
+body.reveal-nav-open,
+body.interlude-scroll-frozen {
   overflow: hidden;
 }
 
@@ -1793,12 +1794,128 @@ textarea {
 }
 
 /* =========================================================
-   FOOTER HORIZON BUFFER (ALLOWS SCROLL OVER #CONTACT)
+   05. BLANK BLACK INTERLUDE PAGE ("experience...")
    ========================================================= */
-.footer-horizon-stage {
+.experience-interlude-page {
   position: relative;
-  min-height: 78vh;
-  background: linear-gradient(180deg, #070707 0%, #0b0b0c 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.interlude-sun-glimpse {
+  position: absolute;
+  top: -18%;
+  right: -12%;
+  width: 68vw;
+  height: 68vw;
+  max-width: 780px;
+  max-height: 780px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 232, 0.34) 0%,
+    rgba(255, 206, 138, 0.2) 26%,
+    rgba(255, 148, 66, 0.08) 54%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  transition: opacity 0.8s ease;
+}
+
+.experience-interlude-page.is-revealed .interlude-sun-glimpse {
+  opacity: 1;
+  animation: sunGlimpsePulse 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes sunGlimpsePulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+.interlude-center {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  text-align: center;
+}
+
+.interlude-typewriter {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(2.25rem, 6.2vw, 5.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: lowercase;
+  color: #fff3dc;
+  text-shadow:
+    0 0 24px rgba(255, 206, 138, 0.48),
+    0 0 56px rgba(255, 152, 72, 0.28);
+}
+
+.tw-word {
+  background: linear-gradient(96deg, #fff8eb 0%, #ffd59e 58%, #ff9d54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tw-dots {
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tw-dots.is-active {
+  opacity: 1;
+}
+
+.tw-dot {
+  color: #ffb870;
+  text-shadow:
+    0 0 18px rgba(255, 214, 152, 0.85),
+    0 0 38px rgba(255, 148, 66, 0.65);
+  opacity: 0.18;
+}
+
+.tw-dots.is-active .tw-dot:nth-child(1) {
+  animation: sunDotBlink 1.35s ease-in-out infinite 0s;
+}
+
+.tw-dots.is-active .tw-dot:nth-child(2) {
+  animation: sunDotBlink 1.35s ease-in-out infinite 0.22s;
+}
+
+.tw-dots.is-active .tw-dot:nth-child(3) {
+  animation: sunDotBlink 1.35s ease-in-out infinite 0.44s;
+}
+
+@keyframes sunDotBlink {
+  0%, 18%, 100% {
+    opacity: 0.16;
+    color: #ff9c52;
+    text-shadow: 0 0 10px rgba(255, 148, 66, 0.25);
+  }
+  50% {
+    opacity: 1;
+    color: #fff6e4;
+    text-shadow:
+      0 0 22px rgba(255, 232, 188, 0.96),
+      0 0 46px rgba(255, 166, 86, 0.85);
+  }
 }
 
 /* =========================================================
@@ -2389,8 +2506,10 @@ body.reveal-nav-open .sunlight-fullscreen-glare {
   .marquee-track,
   .ocean-wave-back,
   .ocean-wave-mid,
-  .ocean-wave-front {
-    animation: none;
+  .ocean-wave-front,
+  .interlude-sun-glimpse,
+  .tw-dot {
+    animation: none !important;
   }
 
   .page-stage,

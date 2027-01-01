@@ -641,7 +641,7 @@ revealLinks.forEach((link) => {
       setRevealNavState(false);
       if (targetEl) {
         setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: "smooth" });
+          releaseInterludeAndScrollTo(targetEl);
         }, 220);
       }
     }
@@ -655,7 +655,7 @@ if (pillWhiteBadge) {
       e.preventDefault();
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
-        targetEl.scrollIntoView({ behavior: "smooth" });
+        releaseInterludeAndScrollTo(targetEl);
       }
     }
   });
@@ -725,23 +725,26 @@ function updatePillModeOnScroll() {
 }
 
 /* =========================================================
-   SCROLL-SPEED SCRUBBED GLASS FOOTER & 75% SUNLIGHT GLARE
+   BLACK "experience..." INTERLUDE, SCROLL FREEZE & AUTO FOOTER
    ========================================================= */
+const experienceInterlude = document.getElementById("experienceInterlude");
+const twWord = document.getElementById("twWord");
+const twDots = document.getElementById("twDots");
+
 const glassFooterSheet = document.getElementById("glassFooterSheet");
 const sunlightGlare = document.getElementById("sunlightGlare");
 const sheetCopyEmailBtn = document.getElementById("sheetCopyEmailBtn");
 const sheetCopyStatus = document.getElementById("sheetCopyStatus");
 const sheetBackToTop = document.getElementById("sheetBackToTop");
 const footerBrandTop = document.getElementById("footerBrandTop");
-const footerAnchor = document.getElementById("footerAnchor");
 
-let targetFooterP = 0;
+const INTERLUDE_WORD = "experience";
+let interludePhase = "IDLE"; // "IDLE" | "FROZEN_TYPING" | "FROZEN_READY" | "FOOTER_OPEN"
+let typewriterTimer = null;
 let currentFooterP = 0;
-let targetScrollVel = 0;
-let currentScrollVel = 0;
-let prevScrollY = window.scrollY;
-let prevScrollTime = performance.now();
-let footerRafId = null;
+let footerTweenRaf = null;
+let bypassInterludeUntil = 0;
+let lastTouchY = null;
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -752,7 +755,6 @@ function applyFooterVars() {
   const sunGlare = clamp01((currentFooterP - 0.75) / 0.25);
 
   document.documentElement.style.setProperty("--footer-p", currentFooterP.toFixed(4));
-  document.documentElement.style.setProperty("--scroll-vel", currentScrollVel.toFixed(4));
   document.documentElement.style.setProperty("--sun-glare", sunGlare.toFixed(4));
 
   const visible = currentFooterP > 0.03;
@@ -766,74 +768,223 @@ function applyFooterVars() {
   document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
 }
 
-function tickFooterAnimation() {
-  const diffP = targetFooterP - currentFooterP;
-  const diffV = targetScrollVel - currentScrollVel;
-  // Faster scroll speed increases responsiveness of slide, blur, and glare
-  const speedBoost = 0.2 + currentScrollVel * 0.24;
+function animateFooterTo(target, duration = 760) {
+  if (footerTweenRaf) {
+    cancelAnimationFrame(footerTweenRaf);
+    footerTweenRaf = null;
+  }
 
-  currentFooterP += diffP * speedBoost;
-  currentScrollVel += diffV * 0.16;
-  targetScrollVel *= 0.86;
-
-  if (Math.abs(diffP) < 0.001 && currentScrollVel < 0.002 && targetScrollVel < 0.002) {
-    currentFooterP = targetFooterP;
-    currentScrollVel = 0;
+  const startP = currentFooterP;
+  const delta = target - startP;
+  if (Math.abs(delta) < 0.001) {
+    currentFooterP = target;
     applyFooterVars();
-    footerRafId = null;
     return;
   }
 
-  applyFooterVars();
-  footerRafId = requestAnimationFrame(tickFooterAnimation);
+  const startTime = performance.now();
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function step(now) {
+    const t = clamp01((now - startTime) / duration);
+    currentFooterP = startP + delta * easeOutCubic(t);
+    applyFooterVars();
+
+    if (t < 1) {
+      footerTweenRaf = requestAnimationFrame(step);
+    } else {
+      currentFooterP = target;
+      applyFooterVars();
+      footerTweenRaf = null;
+    }
+  }
+
+  footerTweenRaf = requestAnimationFrame(step);
 }
 
-function ensureFooterTick() {
-  if (!footerRafId) {
-    footerRafId = requestAnimationFrame(tickFooterAnimation);
+function startExperienceTypewriter() {
+  if (typewriterTimer) {
+    clearTimeout(typewriterTimer);
+    typewriterTimer = null;
+  }
+
+  if (twWord) twWord.textContent = "";
+  if (twDots) twDots.classList.remove("is-active");
+
+  let charIndex = 0;
+  function typeNext() {
+    if (interludePhase !== "FROZEN_TYPING") return;
+    charIndex += 1;
+    if (twWord) {
+      twWord.textContent = INTERLUDE_WORD.slice(0, charIndex);
+    }
+    if (charIndex < INTERLUDE_WORD.length) {
+      typewriterTimer = setTimeout(typeNext, 85);
+    } else {
+      if (twDots) twDots.classList.add("is-active");
+      typewriterTimer = setTimeout(() => {
+        if (interludePhase === "FROZEN_TYPING") {
+          interludePhase = "FROZEN_READY";
+        }
+      }, 280);
+    }
+  }
+
+  typewriterTimer = setTimeout(typeNext, 140);
+}
+
+function enterExperienceInterlude() {
+  if (!experienceInterlude || interludePhase !== "IDLE") return;
+
+  interludePhase = "FROZEN_TYPING";
+  document.body.classList.add("interlude-scroll-frozen");
+  experienceInterlude.classList.add("is-revealed");
+
+  // Snap cleanly so the blank black page fills the viewport and text sits dead-center
+  window.scrollTo({ top: experienceInterlude.offsetTop, behavior: "instant" });
+  startExperienceTypewriter();
+}
+
+function exitInterludeUpToContact() {
+  if (typewriterTimer) {
+    clearTimeout(typewriterTimer);
+    typewriterTimer = null;
+  }
+  interludePhase = "IDLE";
+  bypassInterludeUntil = Date.now() + 850;
+  document.body.classList.remove("interlude-scroll-frozen");
+  animateFooterTo(0, 420);
+
+  const contactEl = document.getElementById("contact");
+  if (contactEl) {
+    contactEl.scrollIntoView({ behavior: "smooth" });
   }
 }
 
-function updateFooterScrubOnScroll() {
-  const now = performance.now();
-  const dt = Math.max(8, now - prevScrollTime);
-  const currentY = window.scrollY;
-  const dy = currentY - prevScrollY;
-  const velocity = Math.abs(dy) / dt;
+function releaseInterludeAndScrollTo(targetEl) {
+  if (typewriterTimer) {
+    clearTimeout(typewriterTimer);
+    typewriterTimer = null;
+  }
+  interludePhase = "IDLE";
+  bypassInterludeUntil = Date.now() + 1000;
+  document.body.classList.remove("interlude-scroll-frozen");
+  animateFooterTo(0, 450);
 
-  prevScrollY = currentY;
-  prevScrollTime = now;
-
-  targetScrollVel = Math.max(targetScrollVel, clamp01(velocity / 3.2));
-
-  const docMaxScroll = Math.max(
-    1,
-    document.documentElement.scrollHeight - window.innerHeight
-  );
-  const anchorHeight = footerAnchor ? footerAnchor.offsetHeight : 540;
-  const revealSpan = Math.max(300, anchorHeight * 0.72);
-  const revealStart = Math.max(0, docMaxScroll - revealSpan);
-
-  targetFooterP = clamp01((currentY - revealStart) / Math.max(1, docMaxScroll - revealStart));
-  ensureFooterTick();
+  if (targetEl) {
+    targetEl.scrollIntoView({ behavior: "smooth" });
+  }
 }
+
+function handleInterludeDirectionalInput(direction) {
+  // direction: 1 = scroll down / next, -1 = scroll up / prev
+  if (interludePhase === "IDLE") return false;
+
+  if (direction > 0) {
+    if (interludePhase === "FROZEN_READY") {
+      interludePhase = "FOOTER_OPEN";
+      // Automatically slide up the frosted glass footer & blur the centered experience page behind it
+      animateFooterTo(1, 820);
+    }
+    return true;
+  }
+
+  if (direction < 0) {
+    if (interludePhase === "FOOTER_OPEN") {
+      interludePhase = "FROZEN_READY";
+      animateFooterTo(0, 620);
+    } else if (interludePhase === "FROZEN_READY") {
+      exitInterludeUpToContact();
+    }
+    return true;
+  }
+
+  return false;
+}
+
+function checkInterludeOnScroll() {
+  if (!experienceInterlude) return;
+  if (Date.now() < bypassInterludeUntil) return;
+
+  const rect = experienceInterlude.getBoundingClientRect();
+  if (interludePhase === "IDLE") {
+    if (rect.top <= window.innerHeight * 0.25) {
+      enterExperienceInterlude();
+    }
+  } else if (window.scrollY < experienceInterlude.offsetTop - 90) {
+    // External jump scrolled above interlude
+    interludePhase = "IDLE";
+    document.body.classList.remove("interlude-scroll-frozen");
+    animateFooterTo(0, 350);
+  }
+}
+
+window.addEventListener(
+  "wheel",
+  (e) => {
+    if (interludePhase === "IDLE") return;
+    e.preventDefault();
+    if (Math.abs(e.deltaY) < 4) return;
+    handleInterludeDirectionalInput(e.deltaY > 0 ? 1 : -1);
+  },
+  { passive: false }
+);
+
+window.addEventListener(
+  "touchstart",
+  (e) => {
+    if (e.touches.length === 1) {
+      lastTouchY = e.touches[0].clientY;
+    }
+  },
+  { passive: true }
+);
+
+window.addEventListener(
+  "touchmove",
+  (e) => {
+    if (interludePhase === "IDLE" || lastTouchY === null || e.touches.length !== 1) return;
+    e.preventDefault();
+    const currentTouchY = e.touches[0].clientY;
+    const dy = lastTouchY - currentTouchY;
+    if (Math.abs(dy) > 18) {
+      lastTouchY = currentTouchY;
+      handleInterludeDirectionalInput(dy > 0 ? 1 : -1);
+    }
+  },
+  { passive: false }
+);
+
+window.addEventListener("keydown", (e) => {
+  if (interludePhase === "IDLE") return;
+  if (["ArrowDown", "PageDown", " "].includes(e.key)) {
+    e.preventDefault();
+    handleInterludeDirectionalInput(1);
+  } else if (["ArrowUp", "PageUp"].includes(e.key)) {
+    e.preventDefault();
+    handleInterludeDirectionalInput(-1);
+  } else if (e.key === "Home") {
+    e.preventDefault();
+    releaseInterludeAndScrollTo(document.getElementById("top"));
+  }
+});
 
 [sheetBackToTop, footerBrandTop].forEach((el) => {
   if (!el) return;
   el.addEventListener("click", (e) => {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    releaseInterludeAndScrollTo(document.getElementById("top"));
   });
 });
 
 document.querySelectorAll(".footer-col-link[href^='#']").forEach((link) => {
   link.addEventListener("click", (e) => {
     const targetId = link.getAttribute("href");
-    if (!targetId || targetId === "#top") return;
+    if (!targetId) return;
     const targetEl = document.querySelector(targetId);
     if (targetEl) {
       e.preventDefault();
-      targetEl.scrollIntoView({ behavior: "smooth" });
+      releaseInterludeAndScrollTo(targetEl);
     }
   });
 });
@@ -858,7 +1009,7 @@ if (sheetCopyEmailBtn) {
 function handleScrollTick() {
   updateActiveSectionIndicators();
   updatePillModeOnScroll();
-  updateFooterScrubOnScroll();
+  checkInterludeOnScroll();
 }
 
 document.addEventListener("keydown", (e) => {
@@ -873,7 +1024,7 @@ document.addEventListener("keydown", (e) => {
 window.addEventListener("scroll", handleScrollTick, { passive: true });
 window.addEventListener("resize", () => {
   updatePillModeOnScroll();
-  updateFooterScrubOnScroll();
+  checkInterludeOnScroll();
 }, { passive: true });
 
 handleScrollTick();
