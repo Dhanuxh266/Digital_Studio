@@ -551,36 +551,48 @@ if (copyDraftBtn) {
 }
 
 /* =========================================================
-   REVEAL NAVIGATION & POST-HERO SCROLL-AWARE MORPHING PILL
+   REVEAL NAVIGATION & POST-HERO AUTO-CENTER 3-PART PILL
    ========================================================= */
 const revealNavPanel = document.getElementById("revealNavPanel");
 const revealMenuToggle = document.getElementById("revealMenuToggle");
 const stageScrim = document.getElementById("stageScrim");
 const floatingNavDock = document.getElementById("floatingNavDock");
-const navPillShell = document.getElementById("navPillShell");
 const pillExpandedContent = document.getElementById("pillExpandedContent");
-const pillSectionNotice = document.getElementById("pillSectionNotice");
-const pillNoticeText = document.getElementById("pillNoticeText");
+const pillSectionCircle = document.getElementById("pillSectionCircle");
+const pillSectionSvg = document.getElementById("pillSectionSvg");
+const pillWhiteBadge = document.getElementById("pillWhiteBadge");
+const pillSectionName = document.getElementById("pillSectionName");
 const heroStage = document.getElementById("top");
 
 const revealLinks = document.querySelectorAll(".reveal-link[data-section]");
-const pillIconLinks = document.querySelectorAll(".pill-icon-btn[data-section]");
 const trackedSections = ["top", "services", "work", "process", "contact"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
-const SECTION_LABELS = {
-  top: "00 · OVERVIEW",
-  services: "01 · SERVICES",
-  work: "02 · WORK",
-  process: "03 · PROCESS",
-  contact: "04 · CONTACT"
+const SECTION_META = {
+  top: {
+    label: "OVERVIEW",
+    svg: '<path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" />'
+  },
+  services: {
+    label: "SERVICES",
+    svg: '<rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" />'
+  },
+  work: {
+    label: "WORK",
+    svg: '<rect x="2.5" y="4.5" width="19" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 18.5V21" />'
+  },
+  process: {
+    label: "PROCESS",
+    svg: '<path d="M4 7h11" /><path d="M12 4l3 3-3 3" /><path d="M20 17H9" /><path d="M12 14l-3 3 3 3" />'
+  },
+  contact: {
+    label: "CONTACT",
+    svg: '<rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" />'
+  }
 };
 
 let isRevealNavOpen = false;
-let lastScrollY = window.scrollY;
-let pillHoverLock = false;
-let programmaticScrollUntil = 0;
 let currentSectionId = "top";
 let noticePulseTimer = null;
 
@@ -603,7 +615,7 @@ function setRevealNavState(open) {
         pillExpandedContent.setAttribute("aria-hidden", "true");
       }
     } else {
-      updatePillModeOnScroll(true);
+      updatePillModeOnScroll();
     }
   }
 }
@@ -628,7 +640,6 @@ revealLinks.forEach((link) => {
       const targetEl = document.querySelector(targetId);
       setRevealNavState(false);
       if (targetEl) {
-        programmaticScrollUntil = Date.now() + 900;
         setTimeout(() => {
           targetEl.scrollIntoView({ behavior: "smooth" });
         }, 220);
@@ -637,37 +648,21 @@ revealLinks.forEach((link) => {
   });
 });
 
-pillIconLinks.forEach((link) => {
-  link.addEventListener("click", (e) => {
-    const targetId = link.getAttribute("href");
+if (pillWhiteBadge) {
+  pillWhiteBadge.addEventListener("click", (e) => {
+    const targetId = pillWhiteBadge.getAttribute("href");
     if (targetId && targetId.startsWith("#")) {
       e.preventDefault();
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
-        programmaticScrollUntil = Date.now() + 900;
         targetEl.scrollIntoView({ behavior: "smooth" });
       }
     }
   });
-});
-
-if (navPillShell) {
-  navPillShell.addEventListener("mouseenter", () => {
-    pillHoverLock = true;
-  });
-  navPillShell.addEventListener("mouseleave", () => {
-    pillHoverLock = false;
-  });
-  navPillShell.addEventListener("focusin", () => {
-    pillHoverLock = true;
-  });
-  navPillShell.addEventListener("focusout", () => {
-    pillHoverLock = false;
-  });
 }
 
 function updateActiveSectionIndicators() {
-  const scrollMarker = window.scrollY + window.innerHeight * 0.36;
+  const scrollMarker = window.scrollY + window.innerHeight * 0.38;
   let detectedId = "top";
 
   trackedSections.forEach((sec) => {
@@ -680,83 +675,57 @@ function updateActiveSectionIndicators() {
     link.classList.toggle("active", link.dataset.section === detectedId);
   });
 
-  pillIconLinks.forEach((link) => {
-    link.classList.toggle("active", link.dataset.section === detectedId);
-  });
-
   if (detectedId !== currentSectionId) {
     currentSectionId = detectedId;
-    if (pillNoticeText) {
-      pillNoticeText.textContent = SECTION_LABELS[detectedId] || detectedId.toUpperCase();
+    const meta = SECTION_META[detectedId] || SECTION_META.top;
+
+    if (pillSectionName) {
+      pillSectionName.textContent = meta.label;
     }
-    if (pillSectionNotice) {
-      pillSectionNotice.classList.remove("is-notifying");
-      void pillSectionNotice.offsetWidth;
-      pillSectionNotice.classList.add("is-notifying");
+    if (pillSectionSvg) {
+      pillSectionSvg.innerHTML = meta.svg;
+    }
+    if (pillWhiteBadge) {
+      pillWhiteBadge.setAttribute("href", `#${detectedId}`);
+    }
+    if (pillSectionCircle) {
+      pillSectionCircle.classList.remove("is-swapping");
+      void pillSectionCircle.offsetWidth;
+      pillSectionCircle.classList.add("is-swapping");
       clearTimeout(noticePulseTimer);
       noticePulseTimer = setTimeout(() => {
-        pillSectionNotice.classList.remove("is-notifying");
-      }, 950);
+        pillSectionCircle.classList.remove("is-swapping");
+      }, 450);
     }
   }
 }
 
 function getHeroEndOffset() {
   if (!heroStage) return 540;
-  return Math.max(320, heroStage.offsetTop + heroStage.offsetHeight - 110);
+  return Math.max(280, heroStage.offsetTop + heroStage.offsetHeight - 100);
 }
 
-function updatePillModeOnScroll(forceSync = false) {
+function updatePillModeOnScroll() {
   if (!floatingNavDock || isRevealNavOpen) return;
 
   const currentY = window.scrollY;
   const heroEnd = getHeroEndOffset();
-  const deltaY = currentY - lastScrollY;
 
   if (currentY <= heroEnd) {
     floatingNavDock.dataset.mode = "hero";
     if (pillExpandedContent) {
       pillExpandedContent.setAttribute("aria-hidden", "true");
     }
-    lastScrollY = currentY;
-    return;
-  }
-
-  // Past the hero section:
-  // Scroll UP -> reveal from right to middle and expand moderate pill
-  // Scroll DOWN -> collapse and vanish from middle back to right small menu pill
-  if (floatingNavDock.dataset.mode === "hero" || forceSync) {
-    if (deltaY < -4) {
-      floatingNavDock.dataset.mode = "expanded";
-      if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "false");
-    } else {
-      floatingNavDock.dataset.mode = "compact";
-      if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "true");
-    }
-    lastScrollY = currentY;
-    return;
-  }
-
-  if (Date.now() < programmaticScrollUntil) {
-    lastScrollY = currentY;
-    return;
-  }
-
-  if (deltaY < -10) {
+  } else {
     floatingNavDock.dataset.mode = "expanded";
-    if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "false");
-    lastScrollY = currentY;
-  } else if (deltaY > 10 && !pillHoverLock) {
-    floatingNavDock.dataset.mode = "compact";
-    if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "true");
-    lastScrollY = currentY;
-  } else if (Math.abs(deltaY) > 10) {
-    lastScrollY = currentY;
+    if (pillExpandedContent) {
+      pillExpandedContent.setAttribute("aria-hidden", "false");
+    }
   }
 }
 
 /* =========================================================
-   FROSTED GLASS EVENING-OCEAN FOOTER SHEET
+   SCROLL-SPEED SCRUBBED MONOCHROME GLASS FOOTER SHEET
    ========================================================= */
 const glassFooterSheet = document.getElementById("glassFooterSheet");
 const oceanGlassTile = document.getElementById("oceanGlassTile");
@@ -773,54 +742,114 @@ const studioLiveClock = document.getElementById("studioLiveClock");
 
 let isSheetDismissed = false;
 let isInFooterZone = false;
+let targetFooterP = 0;
+let currentFooterP = 0;
+let targetScrollVel = 0;
+let currentScrollVel = 0;
+let prevScrollY = window.scrollY;
+let prevScrollTime = performance.now();
+let footerRafId = null;
 
-function setFooterSheetVisible(visible) {
-  if (!glassFooterSheet) return;
-  glassFooterSheet.classList.toggle("sheet-visible", visible);
-  glassFooterSheet.setAttribute("aria-hidden", String(!visible));
-  document.body.classList.toggle("footer-sheet-open", visible);
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v));
+}
+
+function applyFooterVars() {
+  document.documentElement.style.setProperty("--footer-p", currentFooterP.toFixed(4));
+  document.documentElement.style.setProperty("--scroll-vel", currentScrollVel.toFixed(4));
+
+  const visible = currentFooterP > 0.03;
+  if (glassFooterSheet) {
+    glassFooterSheet.classList.toggle("sheet-visible", visible);
+    glassFooterSheet.setAttribute("aria-hidden", String(!visible));
+  }
+  document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
 
   if (footerSummonPill) {
-    footerSummonPill.hidden = !isInFooterZone || visible;
+    footerSummonPill.hidden = !(isInFooterZone && isSheetDismissed);
   }
 }
 
-function updateFooterSheetOnScroll() {
-  if (!footerAnchor) return;
-  const rect = footerAnchor.getBoundingClientRect();
-  const nearBottom =
-    rect.top <= window.innerHeight * 0.88 ||
-    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+function tickFooterAnimation() {
+  const diffP = targetFooterP - currentFooterP;
+  const diffV = targetScrollVel - currentScrollVel;
+  // Faster scroll speed increases responsiveness of the slide & bleed
+  const speedBoost = 0.18 + currentScrollVel * 0.22;
 
-  if (!nearBottom) {
-    isInFooterZone = false;
-    isSheetDismissed = false;
-    setFooterSheetVisible(false);
+  currentFooterP += diffP * speedBoost;
+  currentScrollVel += diffV * 0.16;
+  targetScrollVel *= 0.86;
+
+  if (Math.abs(diffP) < 0.001 && currentScrollVel < 0.002 && targetScrollVel < 0.002) {
+    currentFooterP = targetFooterP;
+    currentScrollVel = 0;
+    applyFooterVars();
+    footerRafId = null;
     return;
   }
 
-  isInFooterZone = true;
-  setFooterSheetVisible(!isSheetDismissed);
+  applyFooterVars();
+  footerRafId = requestAnimationFrame(tickFooterAnimation);
+}
+
+function ensureFooterTick() {
+  if (!footerRafId) {
+    footerRafId = requestAnimationFrame(tickFooterAnimation);
+  }
+}
+
+function updateFooterScrubOnScroll() {
+  const now = performance.now();
+  const dt = Math.max(8, now - prevScrollTime);
+  const currentY = window.scrollY;
+  const dy = currentY - prevScrollY;
+  const velocity = Math.abs(dy) / dt; // px per ms
+
+  prevScrollY = currentY;
+  prevScrollTime = now;
+
+  targetScrollVel = Math.max(targetScrollVel, clamp01(velocity / 3.2));
+
+  const docMaxScroll = Math.max(
+    1,
+    document.documentElement.scrollHeight - window.innerHeight
+  );
+  const anchorHeight = footerAnchor ? footerAnchor.offsetHeight : 380;
+  const revealSpan = Math.max(260, anchorHeight * 0.92);
+  const revealStart = Math.max(0, docMaxScroll - revealSpan);
+
+  const rawProgress = clamp01((currentY - revealStart) / Math.max(1, docMaxScroll - revealStart));
+  isInFooterZone = rawProgress > 0.02;
+
+  if (!isInFooterZone) {
+    isSheetDismissed = false;
+  }
+
+  targetFooterP = isSheetDismissed ? 0 : rawProgress;
+  ensureFooterTick();
 }
 
 if (sheetHideBtn) {
   sheetHideBtn.addEventListener("click", () => {
     isSheetDismissed = true;
-    setFooterSheetVisible(false);
+    targetFooterP = 0;
+    ensureFooterTick();
   });
 }
 
 if (sheetHandleBtn) {
   sheetHandleBtn.addEventListener("click", () => {
     isSheetDismissed = true;
-    setFooterSheetVisible(false);
+    targetFooterP = 0;
+    ensureFooterTick();
   });
 }
 
 if (footerSummonPill) {
   footerSummonPill.addEventListener("click", () => {
     isSheetDismissed = false;
-    setFooterSheetVisible(true);
+    targetFooterP = 1;
+    ensureFooterTick();
   });
 }
 
@@ -828,7 +857,6 @@ if (sheetBackToTop) {
   sheetBackToTop.addEventListener("click", (e) => {
     e.preventDefault();
     isSheetDismissed = false;
-    setFooterSheetVisible(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
@@ -838,9 +866,9 @@ if (sheetDraftJump) {
     e.preventDefault();
     const contactEl = document.getElementById("contact");
     isSheetDismissed = true;
-    setFooterSheetVisible(false);
+    targetFooterP = 0;
+    ensureFooterTick();
     if (contactEl) {
-      programmaticScrollUntil = Date.now() + 900;
       contactEl.scrollIntoView({ behavior: "smooth" });
     }
   });
@@ -854,8 +882,8 @@ document.querySelectorAll(".ocean-nav-pill[href^='#']").forEach((link) => {
     if (targetEl) {
       e.preventDefault();
       isSheetDismissed = true;
-      setFooterSheetVisible(false);
-      programmaticScrollUntil = Date.now() + 900;
+      targetFooterP = 0;
+      ensureFooterTick();
       targetEl.scrollIntoView({ behavior: "smooth" });
     }
   });
@@ -910,8 +938,8 @@ function updateStudioLiveClock() {
    ========================================================= */
 function handleScrollTick() {
   updateActiveSectionIndicators();
-  updatePillModeOnScroll(false);
-  updateFooterSheetOnScroll();
+  updatePillModeOnScroll();
+  updateFooterScrubOnScroll();
 }
 
 document.addEventListener("keydown", (e) => {
@@ -924,7 +952,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("scroll", handleScrollTick, { passive: true });
-window.addEventListener("resize", () => updatePillModeOnScroll(true), { passive: true });
+window.addEventListener("resize", () => {
+  updatePillModeOnScroll();
+  updateFooterScrubOnScroll();
+}, { passive: true });
 
 updateStudioLiveClock();
 setInterval(updateStudioLiveClock, 30000);

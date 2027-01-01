@@ -96,58 +96,22 @@
   <!-- Floating Scroll-Aware Pill & Reveal Navigation Trigger -->
   <div class="floating-nav-dock" id="floatingNavDock" data-mode="hero">
     <div class="nav-pill-shell" id="navPillShell">
-      <!-- Expanded Moderate Pill Content (Appears on scroll-up after hero: Right -> Middle) -->
+      <!-- 1. Circle depicting the current section icon (revealed after hero) -->
       <div class="pill-expanded-content" id="pillExpandedContent" aria-hidden="true">
-        <div class="pill-section-notice" id="pillSectionNotice" aria-live="polite">
-          <span class="pill-notice-dot" aria-hidden="true"></span>
-          <span class="pill-notice-text" id="pillNoticeText">OVERVIEW</span>
-        </div>
+        <span class="pill-section-circle" id="pillSectionCircle" aria-hidden="true">
+          <svg id="pillSectionSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+          </svg>
+        </span>
 
-        <nav class="pill-icon-nav" aria-label="Quick section navigation">
-          <a href="#top" class="pill-icon-btn active" data-section="top" data-label="Overview" aria-label="Overview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10.5L12 3l9 7.5" />
-              <path d="M5 9.5V20h14V9.5" />
-            </svg>
-            <span class="pill-icon-tip">Overview</span>
-          </a>
-          <a href="#services" class="pill-icon-btn" data-section="services" data-label="Services" aria-label="Services">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="3" width="8" height="8" rx="1.5" />
-              <rect x="13" y="3" width="8" height="8" rx="1.5" />
-              <rect x="3" y="13" width="8" height="8" rx="1.5" />
-              <rect x="13" y="13" width="8" height="8" rx="1.5" />
-            </svg>
-            <span class="pill-icon-tip">Services</span>
-          </a>
-          <a href="#work" class="pill-icon-btn" data-section="work" data-label="Work" aria-label="Selected Work">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="19" height="14" rx="2" />
-              <path d="M8 21h8" />
-              <path d="M12 18.5V21" />
-            </svg>
-            <span class="pill-icon-tip">Work</span>
-          </a>
-          <a href="#process" class="pill-icon-btn" data-section="process" data-label="Process" aria-label="Process">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 7h11" />
-              <path d="M12 4l3 3-3 3" />
-              <path d="M20 17H9" />
-              <path d="M12 14l-3 3 3 3" />
-            </svg>
-            <span class="pill-icon-tip">Process</span>
-          </a>
-          <a href="#contact" class="pill-icon-btn" data-section="contact" data-label="Contact" aria-label="Contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="M3.5 7l8.5 6 8.5-6" />
-            </svg>
-            <span class="pill-icon-tip">Contact</span>
-          </a>
-        </nav>
+        <!-- 2. Current section name inside a white pill -->
+        <a href="#top" class="pill-white-badge" id="pillWhiteBadge" aria-live="polite">
+          <span id="pillSectionName">OVERVIEW</span>
+        </a>
       </div>
 
-      <!-- Compact Menu / Close Pill Trigger -->
+      <!-- 3. Menu Pill / Close Trigger -->
       <button
         type="button"
         class="menu-pill-btn"
@@ -620,7 +584,7 @@
     </main>
   </div>
 
-  <!-- Frosted Glass Evening-Ocean Footer Sheet (Slides up as a glass sheet blurring the page behind it) -->
+  <!-- Frosted Glass Monochrome Footer Sheet (Scroll-scrubbed slide-up & bleed) -->
   <footer
     class="glass-footer-sheet"
     id="glassFooterSheet"
