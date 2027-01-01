@@ -22,7 +22,7 @@
     content="Responsive web applications, clean web pages, and print-ready business or QR cards crafted for independent professionals and businesses."
   />
   <meta name="twitter:image" content="https://digitalstudio266.vercel.app/assets/hero-portrait.jpeg" />
-  
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070707" />
@@ -44,530 +44,698 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Floating 3-Column Glassmorphism Header -->
-  <header class="site-header" id="siteHeader">
-    <a href="#top" class="brand" aria-label="Dhanush Pallan Home">
-      <span>DHANUSH</span>
-      <span>PALLAN</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#services" class="nav-link" data-section="services">Services</a>
-      <a href="#work" class="nav-link" data-section="work">Work</a>
-      <a href="#process" class="nav-link" data-section="process">Process</a>
-      <a href="https://dhanush266.vercel.app/" class="nav-link" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-    </nav>
-
-    <a href="#contact" class="nav-cta">
-      Start Email Draft <span>↗</span>
-    </a>
-
-    <button
-      type="button"
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobileMenu"
-    >
-      <span></span>
-      <span></span>
-    </button>
-  </header>
-
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="#services" class="mobile-nav-link">Services</a>
-    <a href="#work" class="mobile-nav-link">Work</a>
-    <a href="#process" class="mobile-nav-link">Process</a>
-    <a href="https://dhanush266.vercel.app/" class="mobile-nav-link" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-    <a href="#contact" class="mobile-nav-link">Start Email Draft ↗</a>
-  </nav>
-
-  <!-- Minimal Editorial Hero -->
-  <section id="top" class="hero-stage">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-vignette" aria-hidden="true"></div>
-
-    <div class="hero-inner">
-      <div class="hero-top-meta">
-        <span class="mono-label">WEB APPLICATIONS, WEB PAGES & CARD DESIGN • MUMBAI</span>
-        <div class="hero-squares" aria-hidden="true">
-          <span></span><span></span>
-        </div>
+  <!-- Reveal Navigation Drawer (Revealed underneath when page stage slides left) -->
+  <aside
+    class="reveal-nav-panel"
+    id="revealNavPanel"
+    aria-label="Reveal navigation"
+    aria-hidden="true"
+  >
+    <div class="reveal-nav-inner">
+      <div class="reveal-nav-header">
+        <span class="reveal-nav-kicker">Navigation</span>
+        <div class="reveal-nav-rule" aria-hidden="true"></div>
       </div>
 
-      <h1 class="hero-display">
-        WEB APPLICATIONS &<br />
-        WEB PAGES BUILT<br />
-        TO GROW YOUR WORK.
-      </h1>
+      <nav class="reveal-nav-links" aria-label="Primary sections">
+        <a href="#top" class="reveal-link active" data-section="top">
+          <span class="reveal-dash" aria-hidden="true">—</span>
+          <span class="reveal-label">Overview</span>
+        </a>
+        <a href="#services" class="reveal-link" data-section="services">
+          <span class="reveal-dash" aria-hidden="true">—</span>
+          <span class="reveal-label">Services</span>
+        </a>
+        <a href="#work" class="reveal-link" data-section="work">
+          <span class="reveal-dash" aria-hidden="true">—</span>
+          <span class="reveal-label">Work</span>
+        </a>
+        <a href="#process" class="reveal-link" data-section="process">
+          <span class="reveal-dash" aria-hidden="true">—</span>
+          <span class="reveal-label">Process</span>
+        </a>
+        <a href="#contact" class="reveal-link" data-section="contact">
+          <span class="reveal-dash" aria-hidden="true">—</span>
+          <span class="reveal-label">Contact</span>
+        </a>
+      </nav>
 
-      <div class="hero-bottom-bar">
-        <p class="hero-subcopy">
-          Responsive web applications, clean web pages, and print-ready business or QR cards
-          crafted for independent professionals and businesses.
-        </p>
+      <div class="reveal-nav-secondary">
+        <a href="https://dhanush266.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        <a href="https://github.com/Dhanuxh266" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/dhanush-pallan" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:dhanushstn266@gmail.com">Email Studio ↗</a>
+      </div>
 
-        <div class="hero-cta-group">
-          <a href="#contact" class="btn-solid">START AN EMAIL DRAFT ↗</a>
-          <a href="#work" class="btn-outline">VIEW SELECTED WORK</a>
-        </div>
+      <div class="reveal-nav-meta">
+        <span class="mono-label">DHANUSH PALLAN • MUMBAI</span>
       </div>
     </div>
-  </section>
+  </aside>
 
-  <main>
-    <!-- 01. Services & Digital Scalability -->
-    <section id="services" class="section-block">
-      <div class="section-header-row">
-        <div>
-          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-          <h2 class="display-md">SERVICES & DIGITAL SCALABILITY</h2>
+  <!-- Floating Scroll-Aware Pill & Reveal Navigation Trigger -->
+  <div class="floating-nav-dock" id="floatingNavDock" data-mode="hero">
+    <div class="nav-pill-shell" id="navPillShell">
+      <!-- Expanded Moderate Pill Content (Appears on scroll-up after hero: Right -> Middle) -->
+      <div class="pill-expanded-content" id="pillExpandedContent" aria-hidden="true">
+        <div class="pill-section-notice" id="pillSectionNotice" aria-live="polite">
+          <span class="pill-notice-dot" aria-hidden="true"></span>
+          <span class="pill-notice-text" id="pillNoticeText">OVERVIEW</span>
         </div>
-        <p class="section-lead">
-          Start lean with a focused web application or page and card set, then expand sections, features, and QR touchpoints as your work grows.
-        </p>
+
+        <nav class="pill-icon-nav" aria-label="Quick section navigation">
+          <a href="#top" class="pill-icon-btn active" data-section="top" data-label="Overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+            </svg>
+            <span class="pill-icon-tip">Overview</span>
+          </a>
+          <a href="#services" class="pill-icon-btn" data-section="services" data-label="Services" aria-label="Services">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="1.5" />
+              <rect x="13" y="3" width="8" height="8" rx="1.5" />
+              <rect x="3" y="13" width="8" height="8" rx="1.5" />
+              <rect x="13" y="13" width="8" height="8" rx="1.5" />
+            </svg>
+            <span class="pill-icon-tip">Services</span>
+          </a>
+          <a href="#work" class="pill-icon-btn" data-section="work" data-label="Work" aria-label="Selected Work">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="14" rx="2" />
+              <path d="M8 21h8" />
+              <path d="M12 18.5V21" />
+            </svg>
+            <span class="pill-icon-tip">Work</span>
+          </a>
+          <a href="#process" class="pill-icon-btn" data-section="process" data-label="Process" aria-label="Process">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h11" />
+              <path d="M12 4l3 3-3 3" />
+              <path d="M20 17H9" />
+              <path d="M12 14l-3 3 3 3" />
+            </svg>
+            <span class="pill-icon-tip">Process</span>
+          </a>
+          <a href="#contact" class="pill-icon-btn" data-section="contact" data-label="Contact" aria-label="Contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3.5 7l8.5 6 8.5-6" />
+            </svg>
+            <span class="pill-icon-tip">Contact</span>
+          </a>
+        </nav>
       </div>
 
-      <div class="services-grid">
-        <!-- Card 01: Web Applications & Web Apps -->
-        <article class="service-card service-card-featured">
-          <div class="service-top">
-            <!-- 1:1 Compact Visual Block -->
-            <div class="service-visual-stage" aria-hidden="true">
-              <div class="visual-square-box">
-                <div class="macbook-corner">
-                  <div class="macbook-screen">
+      <!-- Compact Menu / Close Pill Trigger -->
+      <button
+        type="button"
+        class="menu-pill-btn"
+        id="revealMenuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="revealNavPanel"
+      >
+        <span class="menu-pill-label">Menu</span>
+        <span class="menu-pill-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Page Canvas (Slides left smoothly when Reveal Navigation opens) -->
+  <div class="page-stage" id="pageStage">
+    <div class="stage-scrim" id="stageScrim" aria-hidden="true"></div>
+
+    <!-- Minimal Decluttered Header -->
+    <header class="site-header" id="siteHeader">
+      <a href="#top" class="brand" aria-label="Dhanush Pallan Home">
+        <span>DHANUSH</span>
+        <span>PALLAN</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="header-status-dot" aria-hidden="true"></span>
+        <span class="mono-label">DIGITAL STUDIO • MUMBAI</span>
+      </div>
+    </header>
+
+    <!-- Minimal Editorial Hero -->
+    <section id="top" class="hero-stage">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-top-meta">
+          <span class="mono-label">WEB APPLICATIONS, WEB PAGES & CARD DESIGN • MUMBAI</span>
+          <div class="hero-squares" aria-hidden="true">
+            <span></span><span></span>
+          </div>
+        </div>
+
+        <h1 class="hero-display">
+          WEB APPLICATIONS &<br />
+          WEB PAGES BUILT<br />
+          TO GROW YOUR WORK.
+        </h1>
+
+        <div class="hero-bottom-bar">
+          <p class="hero-subcopy">
+            Responsive web applications, clean web pages, and print-ready business or QR cards
+            crafted for independent professionals and businesses.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" class="btn-solid">START AN EMAIL DRAFT ↗</a>
+            <a href="#work" class="btn-outline">VIEW SELECTED WORK</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- 01. Services & Digital Scalability -->
+      <section id="services" class="section-block">
+        <div class="section-header-row">
+          <div>
+            <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+            <h2 class="display-md">SERVICES & DIGITAL SCALABILITY</h2>
+          </div>
+          <p class="section-lead">
+            Start lean with a focused web application or card set, then expand features and QR touchpoints as your work grows.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 01: Web Applications & Web Apps -->
+          <article class="service-card service-card-featured">
+            <div class="service-top">
+              <div class="service-visual-stage" aria-hidden="true">
+                <div class="visual-square-box">
+                  <div class="macbook-corner">
+                    <div class="macbook-screen">
+                      <div class="safari-bar">
+                        <div class="safari-dots">
+                          <span></span><span></span><span></span>
+                        </div>
+                        <div class="safari-url">
+                          <span class="safari-lock">●</span>
+                          <span>https://domain.com</span>
+                        </div>
+                      </div>
+                      <div class="safari-body">
+                        <div class="safari-pill"></div>
+                        <div class="safari-title-line"></div>
+                        <div class="safari-sub-line"></div>
+                        <div class="safari-grid-mini">
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="mono-label">01 / CORE FOCUS</span>
+              <h3>WEB APPLICATIONS & PAGES</h3>
+              <p>
+                Fast, mobile-first web pages and full-stack applications built with clean UI/UX, structured APIs, and strict security hygiene.
+              </p>
+            </div>
+
+            <div class="service-footer">
+              <ul class="service-specs">
+                <li>Responsive web apps & landing pages</li>
+                <li>CSP headers, validation & clean flows</li>
+                <li>Built to scale with new features</li>
+              </ul>
+
+              <div class="service-price-box">
+                <span class="price-label">STARTING RANGE</span>
+                <span class="price-value">₹7,499 – ₹22,500+</span>
+              </div>
+
+              <button
+                type="button"
+                class="preset-trigger"
+                data-preset-service="Web Application / Web Page"
+              >
+                DRAFT WEB INQUIRY ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 02: Business & Promotional Card Design -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-visual-stage" aria-hidden="true">
+                <div class="visual-square-box">
+                  <div class="metallic-card">
+                    <div class="metallic-sheen"></div>
+                    <div class="metallic-top">
+                      <span class="metallic-brand">STUDIO // ID</span>
+                      <span class="metallic-chip"></span>
+                    </div>
+                    <div class="metallic-mid">
+                      <div class="metallic-name">DHANUSH PALLAN</div>
+                      <div class="metallic-role">WEB & PRINT SYSTEMS</div>
+                    </div>
+                    <div class="metallic-bottom">
+                      <span class="metallic-url">domain.com</span>
+                      <div class="metallic-qr">
+                        <span></span><span></span><span></span><span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <span class="mono-label">02 / PRINT & COLLATERAL</span>
+              <h3>BUSINESS & PROMO CARDS</h3>
+              <p>
+                High-contrast business and promotional cards designed with crisp typography, clean alignment, and scannable QR integration.
+              </p>
+            </div>
+
+            <div class="service-footer">
+              <ul class="service-specs">
+                <li>Front & back print-ready layouts</li>
+                <li>QR code link integration</li>
+                <li>Consistent brand typography</li>
+              </ul>
+
+              <div class="service-price-box">
+                <span class="price-label">STARTING RANGE</span>
+                <span class="price-value">₹2,499 – ₹7,999</span>
+              </div>
+
+              <button
+                type="button"
+                class="preset-trigger"
+                data-preset-service="Business / Promo Card Design"
+              >
+                DRAFT CARD INQUIRY ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 03: Web + Card Sync Bundle -->
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-visual-stage" aria-hidden="true">
+                <div class="visual-square-box">
+                  <div class="sync-browser-back">
                     <div class="safari-bar">
                       <div class="safari-dots">
                         <span></span><span></span><span></span>
                       </div>
                       <div class="safari-url">
-                        <span class="safari-lock">🔒</span>
-                        <span>https://domain.com</span>
+                        <span class="safari-lock">●</span>
+                        <span>domain.com</span>
                       </div>
                     </div>
-                    <div class="safari-body">
-                      <div class="safari-pill"></div>
-                      <div class="safari-title-line"></div>
-                      <div class="safari-sub-line"></div>
-                      <div class="safari-grid-mini">
-                        <span></span>
-                        <span></span>
+                    <div class="sync-browser-lines">
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+
+                  <div class="sync-badge">QR ⇄ URL</div>
+
+                  <div class="metallic-card sync-card-front">
+                    <div class="metallic-sheen"></div>
+                    <div class="metallic-top">
+                      <span class="metallic-brand">SYNC PASS</span>
+                      <div class="metallic-qr">
+                        <span></span><span></span><span></span><span></span>
                       </div>
                     </div>
+                    <div class="metallic-mid">
+                      <div class="metallic-name">WEB + CARD</div>
+                      <div class="metallic-role">LIVE QR DESTINATION</div>
+                    </div>
                   </div>
                 </div>
-                <span class="visual-corner-tag">1:1 // WEB</span>
               </div>
+
+              <span class="mono-label">03 / CONNECTED SETUP</span>
+              <h3>WEB + CARD SYNC BUNDLE</h3>
+              <p>
+                A cohesive web presence paired with matching physical or digital cards—so offline handoffs point straight to your online hub.
+              </p>
             </div>
 
-            <span class="mono-label">01 / CORE FOCUS</span>
-            <h3>WEB APPLICATIONS & WEB APPS</h3>
+            <div class="service-footer">
+              <ul class="service-specs">
+                <li>Matching web + card visual system</li>
+                <li>Update-anytime QR destination</li>
+                <li>Built for solo pros & businesses</li>
+              </ul>
+
+              <div class="service-price-box">
+                <span class="price-label">BUNDLE RANGE</span>
+                <span class="price-value">₹8,999 – ₹27,999</span>
+              </div>
+
+              <button
+                type="button"
+                class="preset-trigger"
+                data-preset-service="Web + Card Sync Bundle"
+              >
+                DRAFT BUNDLE INQUIRY ↗
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02. Selected Work Showcase -->
+      <section id="work" class="section-block">
+        <div class="work-header">
+          <div>
+            <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+            <h2 class="display-md">SELECTED WORK</h2>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter work by category">
+            <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+            <button type="button" class="filter-btn" data-filter="WEB">WEB APPS & PAGES</button>
+            <button type="button" class="filter-btn" data-filter="CARD">CARD DESIGNS</button>
+          </div>
+        </div>
+
+        <div class="work-layout">
+          <div class="work-inspector" id="workInspector">
+            <div class="inspector-visual-stage" id="inspectorVisual" aria-hidden="true"></div>
+
+            <div class="inspector-top">
+              <span class="mono-label" id="inspectorIndex">WORK 01 / 05</span>
+              <span class="mono-label" id="inspectorDomain">WEB PAGE • LIVE</span>
+            </div>
+            <h3 class="inspector-title" id="inspectorTitle">BLUSH & BUFF</h3>
+            <p class="inspector-subtitle" id="inspectorSubtitle">
+              Responsive Beauty Service Web Platform
+            </p>
+            <p class="inspector-desc" id="inspectorDesc"></p>
+            <div class="inspector-stack" id="inspectorStack"></div>
+            <div class="inspector-actions" id="inspectorActions"></div>
+          </div>
+
+          <div class="work-table-wrap">
+            <div class="work-table-head">
+              <span>PROJECT</span>
+              <span>DELIVERABLE</span>
+              <span>FORMAT</span>
+            </div>
+            <ul class="work-index-list" id="workIndexList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimal Hairline Kinetic Ticker -->
+      <section class="marquee-stage" aria-label="Core studio focus">
+        <div class="marquee-band">
+          <div class="marquee-track">
+            <span>RESPONSIVE WEB APPLICATIONS & PAGES</span>
+            <span>·</span>
+            <span>POS & AUTOMATION PLATFORMS</span>
+            <span>·</span>
+            <span>BUSINESS & PROMO CARD DESIGN</span>
+            <span>·</span>
+            <span>CLEAN UI/UX & WEB SECURITY HYGIENE</span>
+            <span>·</span>
+            <span>RESPONSIVE WEB APPLICATIONS & PAGES</span>
+            <span>·</span>
+            <span>POS & AUTOMATION PLATFORMS</span>
+            <span>·</span>
+            <span>BUSINESS & PROMO CARD DESIGN</span>
+            <span>·</span>
+            <span>CLEAN UI/UX & WEB SECURITY HYGIENE</span>
+            <span>·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Lightweight 4-Step Workflow -->
+      <section id="process" class="section-block">
+        <div class="section-header-row">
+          <div>
+            <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+            <h2 class="display-md">HOW WE WORK TOGETHER</h2>
+          </div>
+          <p class="section-lead">
+            Direct email drafts, clear scope before build, responsive mobile/desktop execution, and clean handoff.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="mono-label">STEP 01</span>
+            <h3>BRIEF VIA EMAIL DRAFT</h3>
             <p>
-              Fast, mobile-first web pages and interactive web applications built with clean UI/UX, structured architecture, and essential security hygiene.
+              Choose your work type below and open a pre-structured email draft with your goals, links, or card specs.
             </p>
           </div>
 
-          <div class="service-footer">
-            <ul class="service-specs">
-              <li>Responsive web apps & landing pages</li>
-              <li>CSP headers, validation & clean flows</li>
-              <li>Built to scale with new features</li>
-            </ul>
-
-            <div class="service-price-box">
-              <span class="price-label">STARTING RANGE</span>
-              <span class="price-value">₹7,499 – ₹22,500+</span>
-            </div>
-
-            <button
-              type="button"
-              class="preset-trigger"
-              data-preset-service="Web Application / Web Page"
-            >
-              DRAFT WEB INQUIRY ↗
-            </button>
-          </div>
-        </article>
-
-        <!-- Card 02: Business & Promotional Card Design -->
-        <article class="service-card">
-          <div class="service-top">
-            <!-- 1:1 Compact Visual Block -->
-            <div class="service-visual-stage" aria-hidden="true">
-              <div class="visual-square-box">
-                <div class="metallic-card">
-                  <div class="metallic-sheen"></div>
-                  <div class="metallic-top">
-                    <span class="metallic-brand">STUDIO // ID</span>
-                    <span class="metallic-chip"></span>
-                  </div>
-                  <div class="metallic-mid">
-                    <div class="metallic-name">DHANUSH PALLAN</div>
-                    <div class="metallic-role">WEB & PRINT SYSTEMS</div>
-                  </div>
-                  <div class="metallic-bottom">
-                    <span class="metallic-url">domain.com</span>
-                    <div class="metallic-qr">
-                      <span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                </div>
-                <span class="visual-corner-tag">1:1 // PRINT</span>
-              </div>
-            </div>
-
-            <span class="mono-label">02 / PRINT & COLLATERAL</span>
-            <h3>BUSINESS & PROMO CARD DESIGN</h3>
+          <div class="process-step">
+            <span class="mono-label">STEP 02</span>
+            <h3>STRUCTURE & DIRECTION</h3>
             <p>
-              High-contrast business cards, promotional cards, and printable layouts designed with crisp typography, clean alignment, and scannable QR integration.
+              Align on page layout, application flow, or card dimensions, typography, and hierarchy before building.
             </p>
           </div>
 
-          <div class="service-footer">
-            <ul class="service-specs">
-              <li>Front & back print-ready layouts</li>
-              <li>QR code link integration</li>
-              <li>Consistent brand typography</li>
-            </ul>
-
-            <div class="service-price-box">
-              <span class="price-label">STARTING RANGE</span>
-              <span class="price-value">₹2,499 – ₹7,999</span>
-            </div>
-
-            <button
-              type="button"
-              class="preset-trigger"
-              data-preset-service="Business / Promo Card Design"
-            >
-              DRAFT CARD INQUIRY ↗
-            </button>
-          </div>
-        </article>
-
-        <!-- Card 03: Web + Card Sync Bundle -->
-        <article class="service-card">
-          <div class="service-top">
-            <!-- 1:1 Compact Visual Block -->
-            <div class="service-visual-stage" aria-hidden="true">
-              <div class="visual-square-box">
-                <div class="sync-browser-back">
-                  <div class="safari-bar">
-                    <div class="safari-dots">
-                      <span></span><span></span><span></span>
-                    </div>
-                    <div class="safari-url">
-                      <span class="safari-lock">🔒</span>
-                      <span>domain.com</span>
-                    </div>
-                  </div>
-                  <div class="sync-browser-lines">
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-
-                <div class="sync-badge">QR ⇄ URL</div>
-
-                <div class="metallic-card sync-card-front">
-                  <div class="metallic-sheen"></div>
-                  <div class="metallic-top">
-                    <span class="metallic-brand">SYNC PASS</span>
-                    <div class="metallic-qr">
-                      <span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                  <div class="metallic-mid">
-                    <div class="metallic-name">WEB + CARD</div>
-                    <div class="metallic-role">LIVE QR DESTINATION</div>
-                  </div>
-                </div>
-
-                <span class="visual-corner-tag">1:1 // SYNC</span>
-              </div>
-            </div>
-
-            <span class="mono-label">03 / CONNECTED SETUP</span>
-            <h3>WEB + CARD SYNC BUNDLE</h3>
+          <div class="process-step">
+            <span class="mono-label">STEP 03</span>
+            <h3>BUILD & QUALITY CHECK</h3>
             <p>
-              A cohesive web presence paired with matching physical or digital cards—so offline handoffs point straight to an always-updated online hub.
+              Craft responsive mobile/desktop views or print-ready card layouts with validation and browser checks.
             </p>
           </div>
 
-          <div class="service-footer">
-            <ul class="service-specs">
-              <li>Matching web + card visual system</li>
-              <li>Update-anytime QR destination</li>
-              <li>Built for solo pros & businesses</li>
-            </ul>
-
-            <div class="service-price-box">
-              <span class="price-label">BUNDLE RANGE</span>
-              <span class="price-value">₹8,999 – ₹27,999</span>
-            </div>
-
-            <button
-              type="button"
-              class="preset-trigger"
-              data-preset-service="Web + Card Sync Bundle"
-            >
-              DRAFT BUNDLE INQUIRY ↗
-            </button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02. Selected Work Showcase -->
-    <section id="work" class="section-block">
-      <div class="work-header">
-        <div>
-          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-          <h2 class="display-md">SELECTED WORK</h2>
-        </div>
-
-        <div class="filter-group" role="group" aria-label="Filter work by category">
-          <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
-          <button type="button" class="filter-btn" data-filter="WEB">WEB APPS & PAGES</button>
-          <button type="button" class="filter-btn" data-filter="CARD">CARD DESIGNS</button>
-        </div>
-      </div>
-
-      <div class="work-layout">
-        <div class="work-inspector" id="workInspector">
-          <div class="inspector-visual-stage" id="inspectorVisual" aria-hidden="true"></div>
-
-          <div class="inspector-top">
-            <span class="mono-label" id="inspectorIndex">WORK 01 / 03</span>
-            <span class="mono-label" id="inspectorDomain">WEB PAGE • LIVE</span>
-          </div>
-          <h3 class="inspector-title" id="inspectorTitle">BLUSH & BUFF</h3>
-          <p class="inspector-subtitle" id="inspectorSubtitle">
-            Responsive Beauty Service Web Platform
-          </p>
-          <p class="inspector-desc" id="inspectorDesc"></p>
-          <div class="inspector-stack" id="inspectorStack"></div>
-          <div class="inspector-actions" id="inspectorActions"></div>
-        </div>
-
-        <div class="work-table-wrap">
-          <div class="work-table-head">
-            <span>PROJECT</span>
-            <span>DELIVERABLE</span>
-            <span>FORMAT</span>
-          </div>
-          <ul class="work-index-list" id="workIndexList"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Minimal Kinetic Strip -->
-    <section class="marquee-stage" aria-label="Core studio focus">
-      <div class="marquee-band">
-        <div class="marquee-track">
-          <span>RESPONSIVE WEB APPLICATIONS & PAGES</span>
-          <span>▪▪</span>
-          <span>BUSINESS & PROMO CARD DESIGN</span>
-          <span>▪▪</span>
-          <span>QR-CONNECTED BRAND COLLATERAL</span>
-          <span>▪▪</span>
-          <span>CLEAN UI/UX & WEB SECURITY HYGIENE</span>
-          <span>▪▪</span>
-          <span>RESPONSIVE WEB APPLICATIONS & PAGES</span>
-          <span>▪▪</span>
-          <span>BUSINESS & PROMO CARD DESIGN</span>
-          <span>▪▪</span>
-          <span>QR-CONNECTED BRAND COLLATERAL</span>
-          <span>▪▪</span>
-          <span>CLEAN UI/UX & WEB SECURITY HYGIENE</span>
-          <span>▪▪</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Lightweight 4-Step Workflow -->
-    <section id="process" class="section-block">
-      <div class="section-header-row">
-        <div>
-          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-          <h2 class="display-md">HOW WE WORK TOGETHER</h2>
-        </div>
-        <p class="section-lead">
-          Direct email drafts, clear scope before build, responsive mobile/desktop execution, and clean handoff.
-        </p>
-      </div>
-
-      <div class="process-grid">
-        <div class="process-step">
-          <div class="process-visual" aria-hidden="true">
-            <div class="pv-mail-box">
-              <div class="pv-mail-top">
-                <span>DRAFT</span>
-                <span>MAILTO ↗</span>
-              </div>
-              <div class="pv-mail-line"></div>
-              <div class="pv-mail-line short"></div>
-            </div>
-          </div>
-          <span class="mono-label">STEP 01</span>
-          <h3>BRIEF VIA EMAIL DRAFT</h3>
-          <p>
-            Choose your work type below and open a pre-structured email draft with your goals, links, or card specs.
-          </p>
-        </div>
-
-        <div class="process-step">
-          <div class="process-visual" aria-hidden="true">
-            <div class="pv-wire-frame">
-              <div class="pv-wire-header"></div>
-              <div class="pv-wire-cols">
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-          </div>
-          <span class="mono-label">STEP 02</span>
-          <h3>STRUCTURE & VISUAL DIRECTION</h3>
-          <p>
-            Align on page layout, app flow, or card dimensions, typography, and hierarchy before building.
-          </p>
-        </div>
-
-        <div class="process-step">
-          <div class="process-visual" aria-hidden="true">
-            <div class="pv-check-stage">
-              <div class="pv-desktop-mini"></div>
-              <div class="pv-mobile-mini"></div>
-              <span class="pv-check-pill">✓ CHECK</span>
-            </div>
-          </div>
-          <span class="mono-label">STEP 03</span>
-          <h3>BUILD, MOBILE & PRINT CHECK</h3>
-          <p>
-            Craft responsive mobile/desktop views or print-ready card layouts with validation and browser checks.
-          </p>
-        </div>
-
-        <div class="process-step">
-          <div class="process-visual" aria-hidden="true">
-            <div class="pv-ship-stage">
-              <div class="pv-ship-core">LIVE / HANDOFF</div>
-              <div class="pv-ship-branches">
-                <span>+ WEB</span>
-                <span>+ QR</span>
-              </div>
-            </div>
-          </div>
-          <span class="mono-label">STEP 04</span>
-          <h3>LAUNCH & SCALABLE HANDOFF</h3>
-          <p>
-            Ship your live web page/app or deliver ready-to-use card files structured for easy future growth.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. Direct Email Draft Builder -->
-    <section id="contact" class="section-block contact-section">
-      <div class="contact-layout">
-        <div class="contact-intro">
-          <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
-          <h2 class="display-md">START A PROJECT EMAIL DRAFT.</h2>
-          <p class="contact-desc">
-            Select what you need and open a ready-to-send email draft straight in your mail client.
-          </p>
-
-          <div class="direct-box">
-            <span class="mono-label">DIRECT STUDIO INBOX</span>
-            <p class="direct-email">dhanushstn266@gmail.com</p>
-            <p class="direct-meta">Kandivali (W), Mumbai • Web Apps, Web Pages & Cards</p>
+          <div class="process-step">
+            <span class="mono-label">STEP 04</span>
+            <h3>LAUNCH & HANDOFF</h3>
+            <p>
+              Ship your live web page/app or deliver ready-to-use card files structured for easy future growth.
+            </p>
           </div>
         </div>
+      </section>
 
-        <form class="draft-builder" id="draftBuilderForm" novalidate>
-          <div class="field-group">
-            <span class="field-label">1. SELECT WORK TYPE</span>
-            <div class="chip-selector" id="serviceSelector" role="radiogroup" aria-label="Select work type">
-              <button type="button" class="choice-chip active" data-value="Web Application / Web Page">
-                Web Application / Web Page
-              </button>
-              <button type="button" class="choice-chip" data-value="Business / Promo Card Design">
-                Business / Promo Card Design
-              </button>
-              <button type="button" class="choice-chip" data-value="Web + Card Sync Bundle">
-                Web + Card Sync Bundle
-              </button>
-              <button type="button" class="choice-chip" data-value="Page / Card Refresh">
-                Page / Card Refresh
-              </button>
+      <!-- 04. Direct Email Draft Builder -->
+      <section id="contact" class="section-block contact-section">
+        <div class="contact-layout">
+          <div class="contact-intro">
+            <div class="section-marker" aria-hidden="true"><span></span><span></span></div>
+            <h2 class="display-md">START A PROJECT EMAIL DRAFT.</h2>
+            <p class="contact-desc">
+              Select what you need and open a ready-to-send email draft straight in your mail client.
+            </p>
+
+            <div class="direct-box">
+              <span class="mono-label">DIRECT STUDIO INBOX</span>
+              <p class="direct-email">dhanushstn266@gmail.com</p>
+              <p class="direct-meta">Kandivali (W), Mumbai • Web Apps, Web Pages & Cards</p>
             </div>
           </div>
 
-          <div class="field-row">
+          <form class="draft-builder" id="draftBuilderForm" novalidate>
             <div class="field-group">
-              <label class="field-label" for="clientNameInput">2. YOUR NAME OR BRAND</label>
-              <input
-                type="text"
-                id="clientNameInput"
-                name="clientName"
-                maxlength="80"
-                placeholder="e.g., Independent Consultant / Studio Name"
-                autocomplete="name"
-              />
+              <span class="field-label">1. SELECT WORK TYPE</span>
+              <div class="chip-selector" id="serviceSelector" role="radiogroup" aria-label="Select work type">
+                <button type="button" class="choice-chip active" data-value="Web Application / Web Page">
+                  Web Application / Web Page
+                </button>
+                <button type="button" class="choice-chip" data-value="Business / Promo Card Design">
+                  Business / Promo Card Design
+                </button>
+                <button type="button" class="choice-chip" data-value="Web + Card Sync Bundle">
+                  Web + Card Sync Bundle
+                </button>
+                <button type="button" class="choice-chip" data-value="Page / Card Refresh">
+                  Page / Card Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="clientNameInput">2. YOUR NAME OR BRAND</label>
+                <input
+                  type="text"
+                  id="clientNameInput"
+                  name="clientName"
+                  maxlength="80"
+                  placeholder="e.g., Independent Consultant / Studio Name"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="timelineSelect">3. TARGET TIMELINE</label>
+                <select id="timelineSelect" name="timeline">
+                  <option value="Within 1 week">Within 1 week</option>
+                  <option value="2–3 weeks" selected>2–3 weeks</option>
+                  <option value="Flexible / Exploring">Flexible / Exploring</option>
+                </select>
+              </div>
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="timelineSelect">3. TARGET TIMELINE</label>
-              <select id="timelineSelect" name="timeline">
-                <option value="Within 1 week">Within 1 week</option>
-                <option value="2–3 weeks" selected>2–3 weeks</option>
-                <option value="Flexible / Exploring">Flexible / Exploring</option>
-              </select>
+              <label class="field-label" for="projectNotesInput">4. PROJECT NOTES (OPTIONAL)</label>
+              <textarea
+                id="projectNotesInput"
+                name="projectNotes"
+                rows="4"
+                maxlength="800"
+                placeholder="Share what you need—e.g., web application features, responsive web page sections, or card layout with QR code..."
+              ></textarea>
+            </div>
+
+            <div class="draft-actions">
+              <button type="submit" class="btn-solid">
+                OPEN EMAIL DRAFT ↗
+              </button>
+              <button type="button" class="btn-outline" id="copyDraftBtn">
+                COPY DRAFT TEXT
+              </button>
+            </div>
+
+            <p class="draft-feedback" id="draftFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Horizon Reveal Buffer (Provides scrollable room so #contact sits cleanly above the slide-up glass sheet while background blurs behind it) -->
+      <section class="footer-horizon-stage" id="footerAnchor" aria-label="Studio horizon">
+        <div class="horizon-backdrop-art" aria-hidden="true">
+          <div class="horizon-wordmark">DHANUSH PALLAN</div>
+          <p class="horizon-caption mono-label">WEB APPLICATIONS · POS & AUTOMATION · QR PRINT SYSTEMS</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Frosted Glass Evening-Ocean Footer Sheet (Slides up as a glass sheet blurring the page behind it) -->
+  <footer
+    class="glass-footer-sheet"
+    id="glassFooterSheet"
+    aria-label="Studio footer sheet"
+    aria-hidden="true"
+  >
+    <div class="sheet-backdrop-veil" aria-hidden="true"></div>
+
+    <div class="ocean-glass-tile" id="oceanGlassTile">
+      <div class="ocean-shimmer-horizon" aria-hidden="true"></div>
+      <div class="ocean-shimmer-caustics" aria-hidden="true"></div>
+      <div class="ocean-pointer-glint" id="oceanPointerGlint" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="sheet-handle-btn"
+        id="sheetHandleBtn"
+        aria-label="Toggle footer sheet"
+      >
+        <span class="sheet-handle-bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="ocean-sheet-inner">
+        <div class="ocean-sheet-top">
+          <div class="ocean-brand-cluster">
+            <span class="ocean-brand-title">DHANUSH PALLAN</span>
+            <span class="ocean-live-pill">
+              <span class="ocean-live-dot" aria-hidden="true"></span>
+              <span id="studioLiveClock">AVAILABLE · MUMBAI</span>
+            </span>
+          </div>
+
+          <div class="ocean-top-actions">
+            <a href="#contact" class="ocean-living-btn ocean-living-primary" id="sheetDraftJump">
+              START EMAIL DRAFT <span>↗</span>
+            </a>
+            <button type="button" class="ocean-living-btn" id="sheetCopyEmailBtn">
+              COPY EMAIL
+            </button>
+            <button type="button" class="ocean-living-btn ocean-hide-btn" id="sheetHideBtn">
+              MINIMIZE ▾
+            </button>
+          </div>
+        </div>
+
+        <div class="ocean-links-grid">
+          <div class="ocean-link-col">
+            <span class="ocean-col-title">FEATURED DEPLOYMENTS</span>
+            <div class="ocean-link-list">
+              <div class="ocean-project-pair">
+                <a href="https://retailer-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
+                  FreshMart Live ↗
+                </a>
+                <a href="https://github.com/Dhanuxh266/Retailer_Website" target="_blank" rel="noopener noreferrer" class="ocean-chip-sub">
+                  GitHub ↗
+                </a>
+              </div>
+              <div class="ocean-project-pair">
+                <a href="https://ironpulse-gym-fitness.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
+                  IronPulse Live ↗
+                </a>
+                <a href="https://github.com/Dhanuxh266/gym_pulse_setup" target="_blank" rel="noopener noreferrer" class="ocean-chip-sub">
+                  GitHub ↗
+                </a>
+              </div>
+              <div class="ocean-project-pair">
+                <a href="https://blush-and-buff.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-chip-link">
+                  Blush & Buff Live ↗
+                </a>
+              </div>
             </div>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="projectNotesInput">4. PROJECT NOTES (OPTIONAL)</label>
-            <textarea
-              id="projectNotesInput"
-              name="projectNotes"
-              rows="4"
-              maxlength="800"
-              placeholder="Share what you need—e.g., web application features, responsive web page sections, or card layout with QR code..."
-            ></textarea>
+          <div class="ocean-link-col">
+            <span class="ocean-col-title">SECTIONS</span>
+            <div class="ocean-nav-pills">
+              <a href="#top" class="ocean-nav-pill">Overview</a>
+              <a href="#services" class="ocean-nav-pill">Services</a>
+              <a href="#work" class="ocean-nav-pill">Selected Work</a>
+              <a href="#process" class="ocean-nav-pill">Process</a>
+              <a href="#contact" class="ocean-nav-pill">Contact</a>
+            </div>
           </div>
 
-          <div class="draft-actions">
-            <button type="submit" class="btn-solid">
-              OPEN EMAIL DRAFT ↗
-            </button>
-            <button type="button" class="btn-outline" id="copyDraftBtn">
-              COPY DRAFT TEXT
-            </button>
+          <div class="ocean-link-col">
+            <span class="ocean-col-title">DIRECT & PROFILES</span>
+            <div class="ocean-nav-pills">
+              <a href="https://dhanush266.vercel.app/" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">Full Portfolio ↗</a>
+              <a href="https://github.com/Dhanuxh266" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/dhanush-pallan" target="_blank" rel="noopener noreferrer" class="ocean-nav-pill">LinkedIn ↗</a>
+              <a href="mailto:dhanushstn266@gmail.com" class="ocean-nav-pill">dhanushstn266@gmail.com</a>
+            </div>
           </div>
+        </div>
 
-          <p class="draft-feedback" id="draftFeedback" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimal Studio Footer -->
-  <footer class="site-footer">
-    <div class="footer-giant-type" aria-hidden="true">
-      DHANUSH PALLAN
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 DHANUSH PALLAN — WEB & DESIGN WORK</span>
-      <div class="footer-links">
-        <a href="https://dhanush266.vercel.app/" target="_blank" rel="noopener noreferrer">[ FULL PORTFOLIO ↗ ]</a>
-        <a href="https://blush-and-buff.vercel.app/" target="_blank" rel="noopener noreferrer">[ BLUSH & BUFF LIVE ↗ ]</a>
-        <a href="#top">[ BACK TO TOP ↑ ]</a>
+        <div class="ocean-sheet-bottom">
+          <span>© 2027 DHANUSH PALLAN — WEB APPLICATIONS, WEB PAGES & CARD DESIGN</span>
+          <span class="ocean-copy-status" id="sheetCopyStatus" aria-live="polite"></span>
+          <a href="#top" class="ocean-top-link" id="sheetBackToTop">[ BACK TO TOP ↑ ]</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Re-summon Pill (Shown when user minimizes the glass sheet at the bottom) -->
+  <button
+    type="button"
+    class="footer-summon-pill"
+    id="footerSummonPill"
+    aria-label="Open frosted glass studio footer"
+    hidden
+  >
+    <span class="ocean-live-dot" aria-hidden="true"></span>
+    <span>OPEN STUDIO SHEET ↑</span>
+  </button>
 
   <!-- Interactive Spec & Card Preview Modal -->
   <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>

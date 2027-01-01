@@ -4,7 +4,7 @@ const DEFAULT_SERVICE = "Web Application / Web Page";
 const STUDIO_WORK = [
   {
     id: 0,
-    index: "WORK 01 / 03",
+    index: "WORK 01 / 05",
     name: "BLUSH & BUFF",
     category: "WEB",
     domainLabel: "WEB PAGE • LIVE",
@@ -18,16 +18,62 @@ const STUDIO_WORK = [
       "CSS3",
       "JavaScript",
       "Responsive UI/UX",
-      "CSP & Web Security",
-      "Live Deployment"
+      "CSP & Web Security"
     ],
     liveUrl: "https://blush-and-buff.vercel.app/",
+    repoUrl: "",
     presetService: DEFAULT_SERVICE,
     hasPreviewModal: false
   },
   {
     id: 1,
-    index: "WORK 02 / 03",
+    index: "WORK 02 / 05",
+    name: "FRESHMART",
+    category: "WEB",
+    domainLabel: "GROCERY STOREFRONT & POS",
+    format: "LIVE + REPO",
+    visualType: "freshmart",
+    subtitle: "Full-Stack E-Commerce Storefront & Point-of-Sale System",
+    description:
+      "Full-stack grocery storefront and POS platform with real-time inventory tracking, Razorpay checkout across 100+ simulated product SKUs, parameterized PostgreSQL/Supabase APIs, and CSP hardening.",
+    stack: [
+      "Python & Flask",
+      "JavaScript",
+      "PostgreSQL / Supabase",
+      "Razorpay API",
+      "REST APIs & CSP"
+    ],
+    liveUrl: "https://retailer-website.vercel.app/",
+    repoUrl: "https://github.com/Dhanuxh266/Retailer_Website",
+    presetService: DEFAULT_SERVICE,
+    hasPreviewModal: false
+  },
+  {
+    id: 2,
+    index: "WORK 03 / 05",
+    name: "IRONPULSE",
+    category: "WEB",
+    domainLabel: "GYM AUTOMATION & QR SYSTEM",
+    format: "LIVE + REPO",
+    visualType: "ironpulse",
+    subtitle: "Automated Gym Management & QR Check-In Platform",
+    description:
+      "Full-stack gym automation platform featuring automated QR-code attendance check-ins, membership lifecycle tracking across 100+ member records, and role-based access control backed by PostgreSQL/Supabase.",
+    stack: [
+      "Python & Flask",
+      "PostgreSQL / Supabase",
+      "QR Attendance",
+      "Role-Based Auth",
+      "JavaScript & CSS"
+    ],
+    liveUrl: "https://ironpulse-gym-fitness.vercel.app/",
+    repoUrl: "https://github.com/Dhanuxh266/gym_pulse_setup",
+    presetService: DEFAULT_SERVICE,
+    hasPreviewModal: false
+  },
+  {
+    id: 3,
+    index: "WORK 04 / 05",
     name: "MONOCHROME CARD & QR SERIES",
     category: "CARD",
     domainLabel: "BUSINESS & PROMO CARDS",
@@ -44,12 +90,13 @@ const STUDIO_WORK = [
       "Minimal Typography"
     ],
     liveUrl: "",
+    repoUrl: "",
     presetService: "Business / Promo Card Design",
     hasPreviewModal: true
   },
   {
-    id: 2,
-    index: "WORK 03 / 03",
+    id: 4,
+    index: "WORK 05 / 05",
     name: "SOLO WEB & DRAFT ARCHITECTURE",
     category: "WEB",
     domainLabel: "WEB APPLICATION / PAGE",
@@ -57,15 +104,15 @@ const STUDIO_WORK = [
     visualType: "draft-arch",
     subtitle: "Interactive Dark-Theme Web System with Direct Email Drafts",
     description:
-      "Minimal responsive web interface featuring floating glassmorphism navigation, mobile-friendly layout, and zero-backend email draft composition.",
+      "Minimal responsive web interface featuring reveal navigation, scroll-aware pill dock, and zero-backend email draft composition.",
     stack: [
       "Responsive Web UI",
-      "Glassmorphism Header",
-      "Mobile Browser Ready",
+      "Reveal Navigation",
       "Direct Mailto Drafts",
       "Strict CSP"
     ],
     liveUrl: "",
+    repoUrl: "",
     presetService: DEFAULT_SERVICE,
     hasPreviewModal: false
   }
@@ -146,6 +193,72 @@ function renderInspectorVisual(visualType) {
     return;
   }
 
+  if (visualType === "freshmart") {
+    inspectorVisual.innerHTML = `
+      <div class="work-vis-browser">
+        <div class="work-vis-bar">
+          <div class="safari-dots"><span></span><span></span><span></span></div>
+          <div class="work-vis-url">
+            <span class="live-pulse"></span>
+            <span>retailer-website.vercel.app</span>
+          </div>
+          <span class="work-vis-badge">POS + PAY</span>
+        </div>
+        <div class="work-vis-body">
+          <div class="work-vis-hero">
+            <span class="vis-kicker">STOREFRONT & POS // 100+ SKUS</span>
+            <div class="vis-heading">FRESHMART</div>
+            <div class="vis-bars"><span></span><span></span></div>
+          </div>
+          <div class="work-vis-cards">
+            <div class="vis-mini-tile"><span>STOCK SYNC</span><em>-40% RECONCILE</em></div>
+            <div class="vis-mini-tile"><span>CHECKOUT</span><em>RAZORPAY API</em></div>
+          </div>
+        </div>
+        <div class="work-vis-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-line-lg"></div>
+          <div class="phone-line-sm"></div>
+          <div class="phone-btn">CART</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (visualType === "ironpulse") {
+    inspectorVisual.innerHTML = `
+      <div class="work-vis-browser">
+        <div class="work-vis-bar">
+          <div class="safari-dots"><span></span><span></span><span></span></div>
+          <div class="work-vis-url">
+            <span class="live-pulse"></span>
+            <span>ironpulse-gym-fitness.vercel.app</span>
+          </div>
+          <span class="work-vis-badge">QR AUTO</span>
+        </div>
+        <div class="work-vis-body">
+          <div class="work-vis-hero">
+            <span class="vis-kicker">GYM AUTOMATION // RBAC</span>
+            <div class="vis-heading">IRONPULSE</div>
+            <div class="vis-bars"><span></span><span></span></div>
+          </div>
+          <div class="work-vis-cards">
+            <div class="vis-mini-tile"><span>ATTENDANCE</span><em>QR CHECK-IN</em></div>
+            <div class="vis-mini-tile"><span>WORKFLOW</span><em>-50% DESK TIME</em></div>
+          </div>
+        </div>
+        <div class="work-vis-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-line-lg"></div>
+          <div class="phone-line-sm"></div>
+          <div class="phone-btn">SCAN</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   if (visualType === "card-series") {
     inspectorVisual.innerHTML = `
       <div class="work-vis-cards-stage">
@@ -183,7 +296,7 @@ function renderInspectorVisual(visualType) {
     <div class="work-vis-arch">
       <div class="arch-node">
         <span class="arch-tag">UI LAYER</span>
-        <strong>GLASS NAV + DARK GRID</strong>
+        <strong>REVEAL NAV + GLASS SHEET</strong>
       </div>
       <div class="arch-connector">
         <span>CSP</span>
@@ -223,9 +336,19 @@ function renderInspector(item) {
     liveLink.href = item.liveUrl;
     liveLink.target = "_blank";
     liveLink.rel = "noopener noreferrer";
-    liveLink.className = "action-link";
+    liveLink.className = "action-link action-link-primary";
     liveLink.textContent = "VIEW LIVE PROJECT ↗";
     inspectorActions.appendChild(liveLink);
+  }
+
+  if (isSafeExternalUrl(item.repoUrl)) {
+    const repoLink = document.createElement("a");
+    repoLink.href = item.repoUrl;
+    repoLink.target = "_blank";
+    repoLink.rel = "noopener noreferrer";
+    repoLink.className = "action-link";
+    repoLink.textContent = "GITHUB REPO ↗";
+    inspectorActions.appendChild(repoLink);
   }
 
   if (item.hasPreviewModal) {
@@ -428,65 +551,382 @@ if (copyDraftBtn) {
 }
 
 /* =========================================================
-   HEADER SCROLL STATE & MOBILE MENU DRAWER
+   REVEAL NAVIGATION & POST-HERO SCROLL-AWARE MORPHING PILL
    ========================================================= */
-const siteHeader = document.getElementById("siteHeader");
-const menuToggle = document.getElementById("menuToggle");
-const mobileMenu = document.getElementById("mobileMenu");
-const navLinks = document.querySelectorAll(".desktop-nav .nav-link[data-section]");
-const trackedSections = Array.from(navLinks)
-  .map((link) => document.getElementById(link.dataset.section))
+const revealNavPanel = document.getElementById("revealNavPanel");
+const revealMenuToggle = document.getElementById("revealMenuToggle");
+const stageScrim = document.getElementById("stageScrim");
+const floatingNavDock = document.getElementById("floatingNavDock");
+const navPillShell = document.getElementById("navPillShell");
+const pillExpandedContent = document.getElementById("pillExpandedContent");
+const pillSectionNotice = document.getElementById("pillSectionNotice");
+const pillNoticeText = document.getElementById("pillNoticeText");
+const heroStage = document.getElementById("top");
+
+const revealLinks = document.querySelectorAll(".reveal-link[data-section]");
+const pillIconLinks = document.querySelectorAll(".pill-icon-btn[data-section]");
+const trackedSections = ["top", "services", "work", "process", "contact"]
+  .map((id) => document.getElementById(id))
   .filter(Boolean);
 
-function updateSiteHeader() {
-  if (siteHeader) {
-    siteHeader.classList.toggle("scrolled", window.scrollY > 36);
-  }
+const SECTION_LABELS = {
+  top: "00 · OVERVIEW",
+  services: "01 · SERVICES",
+  work: "02 · WORK",
+  process: "03 · PROCESS",
+  contact: "04 · CONTACT"
+};
 
-  const scrollMarker = window.scrollY + window.innerHeight * 0.32;
-  let currentId = "";
+let isRevealNavOpen = false;
+let lastScrollY = window.scrollY;
+let pillHoverLock = false;
+let programmaticScrollUntil = 0;
+let currentSectionId = "top";
+let noticePulseTimer = null;
+
+function setRevealNavState(open) {
+  isRevealNavOpen = open;
+  document.body.classList.toggle("reveal-nav-open", open);
+
+  if (revealNavPanel) {
+    revealNavPanel.setAttribute("aria-hidden", String(!open));
+  }
+  if (revealMenuToggle) {
+    revealMenuToggle.setAttribute("aria-expanded", String(open));
+    revealMenuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    revealMenuToggle.classList.toggle("is-close", open);
+  }
+  if (floatingNavDock) {
+    if (open) {
+      floatingNavDock.dataset.mode = "hero";
+      if (pillExpandedContent) {
+        pillExpandedContent.setAttribute("aria-hidden", "true");
+      }
+    } else {
+      updatePillModeOnScroll(true);
+    }
+  }
+}
+
+if (revealMenuToggle) {
+  revealMenuToggle.addEventListener("click", () => {
+    setRevealNavState(!isRevealNavOpen);
+  });
+}
+
+if (stageScrim) {
+  stageScrim.addEventListener("click", () => {
+    if (isRevealNavOpen) setRevealNavState(false);
+  });
+}
+
+revealLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    if (targetId && targetId.startsWith("#")) {
+      e.preventDefault();
+      const targetEl = document.querySelector(targetId);
+      setRevealNavState(false);
+      if (targetEl) {
+        programmaticScrollUntil = Date.now() + 900;
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: "smooth" });
+        }, 220);
+      }
+    }
+  });
+});
+
+pillIconLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    if (targetId && targetId.startsWith("#")) {
+      e.preventDefault();
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        programmaticScrollUntil = Date.now() + 900;
+        targetEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+});
+
+if (navPillShell) {
+  navPillShell.addEventListener("mouseenter", () => {
+    pillHoverLock = true;
+  });
+  navPillShell.addEventListener("mouseleave", () => {
+    pillHoverLock = false;
+  });
+  navPillShell.addEventListener("focusin", () => {
+    pillHoverLock = true;
+  });
+  navPillShell.addEventListener("focusout", () => {
+    pillHoverLock = false;
+  });
+}
+
+function updateActiveSectionIndicators() {
+  const scrollMarker = window.scrollY + window.innerHeight * 0.36;
+  let detectedId = "top";
 
   trackedSections.forEach((sec) => {
     if (sec.offsetTop <= scrollMarker) {
-      currentId = sec.id;
+      detectedId = sec.id;
     }
   });
 
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.dataset.section === currentId);
+  revealLinks.forEach((link) => {
+    link.classList.toggle("active", link.dataset.section === detectedId);
+  });
+
+  pillIconLinks.forEach((link) => {
+    link.classList.toggle("active", link.dataset.section === detectedId);
+  });
+
+  if (detectedId !== currentSectionId) {
+    currentSectionId = detectedId;
+    if (pillNoticeText) {
+      pillNoticeText.textContent = SECTION_LABELS[detectedId] || detectedId.toUpperCase();
+    }
+    if (pillSectionNotice) {
+      pillSectionNotice.classList.remove("is-notifying");
+      void pillSectionNotice.offsetWidth;
+      pillSectionNotice.classList.add("is-notifying");
+      clearTimeout(noticePulseTimer);
+      noticePulseTimer = setTimeout(() => {
+        pillSectionNotice.classList.remove("is-notifying");
+      }, 950);
+    }
+  }
+}
+
+function getHeroEndOffset() {
+  if (!heroStage) return 540;
+  return Math.max(320, heroStage.offsetTop + heroStage.offsetHeight - 110);
+}
+
+function updatePillModeOnScroll(forceSync = false) {
+  if (!floatingNavDock || isRevealNavOpen) return;
+
+  const currentY = window.scrollY;
+  const heroEnd = getHeroEndOffset();
+  const deltaY = currentY - lastScrollY;
+
+  if (currentY <= heroEnd) {
+    floatingNavDock.dataset.mode = "hero";
+    if (pillExpandedContent) {
+      pillExpandedContent.setAttribute("aria-hidden", "true");
+    }
+    lastScrollY = currentY;
+    return;
+  }
+
+  // Past the hero section:
+  // Scroll UP -> reveal from right to middle and expand moderate pill
+  // Scroll DOWN -> collapse and vanish from middle back to right small menu pill
+  if (floatingNavDock.dataset.mode === "hero" || forceSync) {
+    if (deltaY < -4) {
+      floatingNavDock.dataset.mode = "expanded";
+      if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "false");
+    } else {
+      floatingNavDock.dataset.mode = "compact";
+      if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "true");
+    }
+    lastScrollY = currentY;
+    return;
+  }
+
+  if (Date.now() < programmaticScrollUntil) {
+    lastScrollY = currentY;
+    return;
+  }
+
+  if (deltaY < -10) {
+    floatingNavDock.dataset.mode = "expanded";
+    if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "false");
+    lastScrollY = currentY;
+  } else if (deltaY > 10 && !pillHoverLock) {
+    floatingNavDock.dataset.mode = "compact";
+    if (pillExpandedContent) pillExpandedContent.setAttribute("aria-hidden", "true");
+    lastScrollY = currentY;
+  } else if (Math.abs(deltaY) > 10) {
+    lastScrollY = currentY;
+  }
+}
+
+/* =========================================================
+   FROSTED GLASS EVENING-OCEAN FOOTER SHEET
+   ========================================================= */
+const glassFooterSheet = document.getElementById("glassFooterSheet");
+const oceanGlassTile = document.getElementById("oceanGlassTile");
+const oceanPointerGlint = document.getElementById("oceanPointerGlint");
+const sheetHideBtn = document.getElementById("sheetHideBtn");
+const sheetHandleBtn = document.getElementById("sheetHandleBtn");
+const footerSummonPill = document.getElementById("footerSummonPill");
+const sheetCopyEmailBtn = document.getElementById("sheetCopyEmailBtn");
+const sheetCopyStatus = document.getElementById("sheetCopyStatus");
+const sheetBackToTop = document.getElementById("sheetBackToTop");
+const sheetDraftJump = document.getElementById("sheetDraftJump");
+const footerAnchor = document.getElementById("footerAnchor");
+const studioLiveClock = document.getElementById("studioLiveClock");
+
+let isSheetDismissed = false;
+let isInFooterZone = false;
+
+function setFooterSheetVisible(visible) {
+  if (!glassFooterSheet) return;
+  glassFooterSheet.classList.toggle("sheet-visible", visible);
+  glassFooterSheet.setAttribute("aria-hidden", String(!visible));
+  document.body.classList.toggle("footer-sheet-open", visible);
+
+  if (footerSummonPill) {
+    footerSummonPill.hidden = !isInFooterZone || visible;
+  }
+}
+
+function updateFooterSheetOnScroll() {
+  if (!footerAnchor) return;
+  const rect = footerAnchor.getBoundingClientRect();
+  const nearBottom =
+    rect.top <= window.innerHeight * 0.88 ||
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+
+  if (!nearBottom) {
+    isInFooterZone = false;
+    isSheetDismissed = false;
+    setFooterSheetVisible(false);
+    return;
+  }
+
+  isInFooterZone = true;
+  setFooterSheetVisible(!isSheetDismissed);
+}
+
+if (sheetHideBtn) {
+  sheetHideBtn.addEventListener("click", () => {
+    isSheetDismissed = true;
+    setFooterSheetVisible(false);
   });
 }
 
-function setMobileMenuState(open) {
-  if (!menuToggle || !mobileMenu) return;
-  mobileMenu.classList.toggle("open", open);
-  menuToggle.classList.toggle("is-open", open);
-  document.body.classList.toggle("menu-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  mobileMenu.setAttribute("aria-hidden", String(!open));
+if (sheetHandleBtn) {
+  sheetHandleBtn.addEventListener("click", () => {
+    isSheetDismissed = true;
+    setFooterSheetVisible(false);
+  });
 }
 
-if (menuToggle && mobileMenu) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mobileMenu.classList.contains("open");
-    setMobileMenuState(!isOpen);
+if (footerSummonPill) {
+  footerSummonPill.addEventListener("click", () => {
+    isSheetDismissed = false;
+    setFooterSheetVisible(true);
+  });
+}
+
+if (sheetBackToTop) {
+  sheetBackToTop.addEventListener("click", (e) => {
+    e.preventDefault();
+    isSheetDismissed = false;
+    setFooterSheetVisible(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+if (sheetDraftJump) {
+  sheetDraftJump.addEventListener("click", (e) => {
+    e.preventDefault();
+    const contactEl = document.getElementById("contact");
+    isSheetDismissed = true;
+    setFooterSheetVisible(false);
+    if (contactEl) {
+      programmaticScrollUntil = Date.now() + 900;
+      contactEl.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+}
+
+document.querySelectorAll(".ocean-nav-pill[href^='#']").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const targetId = link.getAttribute("href");
+    if (!targetId) return;
+    const targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      e.preventDefault();
+      isSheetDismissed = true;
+      setFooterSheetVisible(false);
+      programmaticScrollUntil = Date.now() + 900;
+      targetEl.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
+if (sheetCopyEmailBtn) {
+  sheetCopyEmailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(STUDIO_EMAIL);
+      if (sheetCopyStatus) sheetCopyStatus.textContent = "EMAIL COPIED TO CLIPBOARD";
+    } catch {
+      if (sheetCopyStatus) sheetCopyStatus.textContent = STUDIO_EMAIL;
+    }
+    setTimeout(() => {
+      if (sheetCopyStatus) sheetCopyStatus.textContent = "";
+    }, 3000);
+  });
+}
+
+if (oceanGlassTile && oceanPointerGlint) {
+  oceanGlassTile.addEventListener("pointermove", (e) => {
+    const rect = oceanGlassTile.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    oceanGlassTile.style.setProperty("--ocean-mx", `${xPct.toFixed(1)}%`);
+    oceanGlassTile.style.setProperty("--ocean-my", `${yPct.toFixed(1)}%`);
+    oceanPointerGlint.classList.add("is-active");
   });
 
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMobileMenuState(false));
+  oceanGlassTile.addEventListener("pointerleave", () => {
+    oceanPointerGlint.classList.remove("is-active");
   });
+}
+
+function updateStudioLiveClock() {
+  if (!studioLiveClock) return;
+  try {
+    const formatter = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    studioLiveClock.textContent = `AVAILABLE · MUMBAI ${formatter.format(new Date())} IST`;
+  } catch {
+    studioLiveClock.textContent = "AVAILABLE · MUMBAI";
+  }
+}
+
+/* =========================================================
+   GLOBAL EVENTS & INIT
+   ========================================================= */
+function handleScrollTick() {
+  updateActiveSectionIndicators();
+  updatePillModeOnScroll(false);
+  updateFooterSheetOnScroll();
 }
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (mobileMenu && mobileMenu.classList.contains("open")) {
-      setMobileMenuState(false);
+    if (isRevealNavOpen) {
+      setRevealNavState(false);
     }
     closePreviewModal();
   }
 });
 
-window.addEventListener("scroll", updateSiteHeader, { passive: true });
-updateSiteHeader();
+window.addEventListener("scroll", handleScrollTick, { passive: true });
+window.addEventListener("resize", () => updatePillModeOnScroll(true), { passive: true });
+
+updateStudioLiveClock();
+setInterval(updateStudioLiveClock, 30000);
+handleScrollTick();
 renderWorkTable();
