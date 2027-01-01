@@ -476,7 +476,7 @@ const processSteps = document.querySelectorAll(".process-step");
 
 function closeAllProcessSteps() {
   processSteps.forEach((s) => {
-    s.classList.remove("is-active");
+    s.classList.remove("is-active", "is-hovered-open", "is-dismissed");
     if (document.activeElement === s) {
       s.blur();
     }
@@ -487,31 +487,54 @@ function closeAllProcessSteps() {
 function syncProcessFocusState() {
   if (!processGrid || !processSection) return;
   const anyActive = Array.from(processSteps).some(
-    (step) => step.matches(":hover") || step.classList.contains("is-active")
+    (step) => step.classList.contains("is-active") || step.classList.contains("is-hovered-open")
   );
   processGrid.classList.toggle("has-active-step", anyActive);
   processSection.classList.toggle("has-step-focus", anyActive);
 }
 
+const supportsFineHover =
+  window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 processSteps.forEach((step) => {
-  step.addEventListener("mouseenter", syncProcessFocusState);
-  step.addEventListener("mouseleave", syncProcessFocusState);
+  step.addEventListener("pointerenter", (e) => {
+    if (!supportsFineHover || e.pointerType !== "mouse") return;
+    if (!step.classList.contains("is-dismissed")) {
+      step.classList.add("is-hovered-open");
+      syncProcessFocusState();
+    }
+  });
+
+  step.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    step.classList.remove("is-hovered-open", "is-dismissed");
+    syncProcessFocusState();
+  });
+
   step.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       step.click();
     }
   });
+
   step.addEventListener("click", (e) => {
     e.stopPropagation();
-    const wasActive = step.classList.contains("is-active");
+    const isCurrentlyOpen =
+      step.classList.contains("is-active") || step.classList.contains("is-hovered-open");
+
     processSteps.forEach((s) => {
-      if (s !== step) s.classList.remove("is-active");
+      if (s !== step) {
+        s.classList.remove("is-active", "is-hovered-open", "is-dismissed");
+      }
     });
-    if (wasActive) {
-      step.classList.remove("is-active");
+
+    if (isCurrentlyOpen) {
+      step.classList.remove("is-active", "is-hovered-open");
+      step.classList.add("is-dismissed");
       step.blur();
     } else {
+      step.classList.remove("is-dismissed");
       step.classList.add("is-active");
     }
     syncProcessFocusState();

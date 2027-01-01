@@ -129,7 +129,7 @@ textarea:focus-visible,
 
 section[id],
 footer[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(env(safe-area-inset-top) + 5.75rem);
 }
 
 /* =========================================================
@@ -325,7 +325,7 @@ body.reveal-nav-open .stage-scrim {
 
 .nav-pill-shell {
   position: fixed;
-  top: max(18px, env(safe-area-inset-top));
+  top: max(18px, calc(env(safe-area-inset-top) + 8px));
   right: 24px;
   transform: translateX(0);
   pointer-events: auto;
@@ -335,20 +335,20 @@ body.reveal-nav-open .stage-scrim {
   gap: 0;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(14, 14, 14, 0.84);
-  backdrop-filter: blur(18px) saturate(120%);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.52);
+  background: rgba(12, 12, 14, 0.92);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.56);
   will-change: right, transform, padding;
   transition:
-    right 0.64s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.64s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    gap 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.42s ease,
-    border-color 0.42s ease,
-    box-shadow 0.42s ease;
+    right 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.35s ease;
 }
 
 .floating-nav-dock[data-mode="hero"] .nav-pill-shell {
@@ -362,10 +362,10 @@ body.reveal-nav-open .stage-scrim {
   transform: translateX(50%);
   padding: 4px;
   gap: 6px;
-  background: rgba(14, 14, 14, 0.88);
+  background: rgba(10, 10, 12, 0.94);
   border-color: rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 16px 42px rgba(0, 0, 0, 0.65),
+    0 16px 42px rgba(0, 0, 0, 0.72),
     0 0 24px rgba(255, 255, 255, 0.08);
 }
 
@@ -373,8 +373,15 @@ body.reveal-nav-open .nav-pill-shell {
   right: 24px !important;
   transform: translateX(0) !important;
   padding: 4px !important;
+  gap: 0 !important;
   background: rgba(255, 255, 255, 0.96) !important;
   border-color: rgba(255, 255, 255, 0.96) !important;
+  transition:
+    right 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.16s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .pill-expanded-content {
@@ -386,11 +393,11 @@ body.reveal-nav-open .nav-pill-shell {
   overflow: hidden;
   pointer-events: none;
   white-space: nowrap;
-  transform: translateX(10px) scale(0.96);
+  transform: translateX(8px) scale(0.96);
   transition:
-    max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .floating-nav-dock[data-mode="expanded"] .pill-expanded-content {
@@ -406,6 +413,7 @@ body.reveal-nav-open .pill-expanded-content {
   opacity: 0 !important;
   overflow: hidden !important;
   pointer-events: none !important;
+  transition: max-width 0.14s ease, opacity 0.1s ease !important;
 }
 
 .pill-section-circle {
@@ -540,7 +548,7 @@ body.reveal-nav-open .menu-pill-btn {
    ========================================================= */
 .site-header {
   position: absolute;
-  top: max(18px, env(safe-area-inset-top));
+  top: max(18px, calc(env(safe-area-inset-top) + 8px));
   left: 0;
   right: 0;
   z-index: 40;
@@ -1992,15 +2000,15 @@ html.js-reveal-ready .scroll-reveal-section.is-section-revealed .process-step:nt
     background-color 0.28s ease;
 }
 
-.process-grid.has-active-step .process-step:not(:hover):not(.is-active) {
+.process-grid.has-active-step .process-step:not(.is-active):not(.is-hovered-open) {
   filter: blur(1.8px);
   opacity: 0.65;
   transform: scale(0.99);
 }
 
-.process-step:hover,
 .process-step:focus-visible,
-.process-step.is-active {
+.process-step.is-active,
+.process-step.is-hovered-open {
   border-color: rgba(255, 255, 255, 0.72);
   background: #141418;
   transform: translateY(-4px) scale(1.015);
@@ -2021,8 +2029,8 @@ html.js-reveal-ready .scroll-reveal-section.is-section-revealed .process-step:nt
   transition: transform 0.28s ease, color 0.28s ease;
 }
 
-.process-step:hover .process-expand-dot,
-.process-step.is-active .process-expand-dot {
+.process-step.is-active .process-expand-dot,
+.process-step.is-hovered-open .process-expand-dot {
   color: var(--white);
   transform: rotate(45deg);
 }
@@ -2046,9 +2054,9 @@ html.js-reveal-ready .scroll-reveal-section.is-section-revealed .process-step:nt
     margin-top 0.28s ease;
 }
 
-.process-step:hover .process-hover-reveal,
 .process-step:focus-visible .process-hover-reveal,
-.process-step.is-active .process-hover-reveal {
+.process-step.is-active .process-hover-reveal,
+.process-step.is-hovered-open .process-hover-reveal {
   max-height: 240px;
   opacity: 1;
   transform: translateY(0);
@@ -3031,6 +3039,7 @@ body.reveal-nav-open .sunlight-fullscreen-glare {
   .site-header {
     padding-inline: 1.25rem;
     padding-right: 122px;
+    min-height: 44px;
   }
 
   .brand {
@@ -3045,6 +3054,10 @@ body.reveal-nav-open .sunlight-fullscreen-glare {
   .nav-pill-shell {
     right: 14px;
     height: 44px;
+  }
+
+  body.reveal-nav-open .nav-pill-shell {
+    right: 14px !important;
   }
 
   .pill-section-circle {
