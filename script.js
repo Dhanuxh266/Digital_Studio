@@ -725,7 +725,55 @@ function updatePillModeOnScroll() {
 }
 
 /* =========================================================
-   BLACK "experience..." INTERLUDE, SCROLL FREEZE & AUTO FOOTER
+   INTEGRATED 25% SECTION SLIDE-UP REVEAL SYSTEM
+   ========================================================= */
+document.documentElement.classList.add("js-reveal-ready");
+
+const revealSections = Array.from(
+  document.querySelectorAll("main > .section-block, main > .marquee-stage, #experienceInterlude")
+);
+
+revealSections.forEach((sec) => {
+  sec.classList.add("scroll-reveal-section");
+});
+
+function updateSectionSlideReveals() {
+  const vh = window.innerHeight || 900;
+
+  revealSections.forEach((sec) => {
+    if (sec.classList.contains("is-section-revealed")) return;
+    const rect = sec.getBoundingClientRect();
+    if (rect.height <= 0) return;
+
+    const visibleTop = Math.max(0, rect.top);
+    const visibleBottom = Math.min(vh, rect.bottom);
+    const visiblePx = Math.max(0, visibleBottom - visibleTop);
+    const requiredPx = Math.min(rect.height * 0.25, vh * 0.25);
+
+    if (visiblePx >= requiredPx) {
+      sec.classList.add("is-section-revealed");
+    }
+  });
+}
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          entry.target.classList.add("is-section-revealed");
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: [0.25, 0.5] }
+  );
+
+  revealSections.forEach((sec) => sectionObserver.observe(sec));
+}
+
+/* =========================================================
+   INTERLUDE ("experience...") AT 50% + 1.5s AUTO FOOTER SLIDE
    ========================================================= */
 const experienceInterlude = document.getElementById("experienceInterlude");
 const twWord = document.getElementById("twWord");
@@ -739,12 +787,13 @@ const sheetBackToTop = document.getElementById("sheetBackToTop");
 const footerBrandTop = document.getElementById("footerBrandTop");
 
 const INTERLUDE_WORD = "experience";
-let interludePhase = "IDLE"; // "IDLE" | "FROZEN_TYPING" | "FROZEN_READY" | "FOOTER_OPEN"
+const FOOTER_AUTO_DELAY_MS = 1500;
+
+let interludePhase = "IDLE"; // "IDLE" | "TYPING" | "WAITING_FOOTER" | "FOOTER_OPEN"
 let typewriterTimer = null;
+let footerDelayTimer = null;
 let currentFooterP = 0;
 let footerTweenRaf = null;
-let bypassInterludeUntil = 0;
-let lastTouchY = null;
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -768,7 +817,7 @@ function applyFooterVars() {
   document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
 }
 
-function animateFooterTo(target, duration = 760) {
+function animateFooterTo(target, duration = 880) {
   if (footerTweenRaf) {
     cancelAnimationFrame(footerTweenRaf);
     footerTweenRaf = null;
@@ -802,172 +851,92 @@ function animateFooterTo(target, duration = 760) {
   footerTweenRaf = requestAnimationFrame(step);
 }
 
-function startExperienceTypewriter() {
+function clearInterludeTimers() {
   if (typewriterTimer) {
     clearTimeout(typewriterTimer);
     typewriterTimer = null;
   }
+  if (footerDelayTimer) {
+    clearTimeout(footerDelayTimer);
+    footerDelayTimer = null;
+  }
+}
+
+function startExperienceTypewriter() {
+  clearInterludeTimers();
 
   if (twWord) twWord.textContent = "";
   if (twDots) twDots.classList.remove("is-active");
 
   let charIndex = 0;
   function typeNext() {
-    if (interludePhase !== "FROZEN_TYPING") return;
+    if (interludePhase !== "TYPING") return;
     charIndex += 1;
     if (twWord) {
       twWord.textContent = INTERLUDE_WORD.slice(0, charIndex);
     }
     if (charIndex < INTERLUDE_WORD.length) {
-      typewriterTimer = setTimeout(typeNext, 85);
+      typewriterTimer = setTimeout(typeNext, 80);
     } else {
       if (twDots) twDots.classList.add("is-active");
-      typewriterTimer = setTimeout(() => {
-        if (interludePhase === "FROZEN_TYPING") {
-          interludePhase = "FROZEN_READY";
+      interludePhase = "WAITING_FOOTER";
+
+      // After 1.5s delay, slide the frosted glass footer up automatically and blur the page behind
+      footerDelayTimer = setTimeout(() => {
+        if (interludePhase === "WAITING_FOOTER") {
+          interludePhase = "FOOTER_OPEN";
+          animateFooterTo(1, 900);
         }
-      }, 280);
+      }, FOOTER_AUTO_DELAY_MS);
     }
   }
 
-  typewriterTimer = setTimeout(typeNext, 140);
+  typewriterTimer = setTimeout(typeNext, 120);
 }
 
-function enterExperienceInterlude() {
-  if (!experienceInterlude || interludePhase !== "IDLE") return;
-
-  interludePhase = "FROZEN_TYPING";
-  document.body.classList.add("interlude-scroll-frozen");
-  experienceInterlude.classList.add("is-revealed");
-
-  // Snap cleanly so the blank black page fills the viewport and text sits dead-center
-  window.scrollTo({ top: experienceInterlude.offsetTop, behavior: "instant" });
-  startExperienceTypewriter();
+function getInterludeVisibleRatio() {
+  if (!experienceInterlude) return 0;
+  const rect = experienceInterlude.getBoundingClientRect();
+  const vh = window.innerHeight || 900;
+  const visiblePx = Math.max(0, Math.min(vh, rect.bottom) - Math.max(0, rect.top));
+  const denom = Math.min(rect.height || vh, vh);
+  return denom > 0 ? visiblePx / denom : 0;
 }
 
-function exitInterludeUpToContact() {
-  if (typewriterTimer) {
-    clearTimeout(typewriterTimer);
-    typewriterTimer = null;
-  }
-  interludePhase = "IDLE";
-  bypassInterludeUntil = Date.now() + 850;
-  document.body.classList.remove("interlude-scroll-frozen");
-  animateFooterTo(0, 420);
+function checkInterludeOnScroll() {
+  if (!experienceInterlude) return;
+  const visibleRatio = getInterludeVisibleRatio();
 
-  const contactEl = document.getElementById("contact");
-  if (contactEl) {
-    contactEl.scrollIntoView({ behavior: "smooth" });
+  if (interludePhase === "IDLE") {
+    // Start typing once >= 50% of the interlude page loads into view (natural scroll, no cut)
+    if (visibleRatio >= 0.5) {
+      interludePhase = "TYPING";
+      experienceInterlude.classList.add("is-revealed");
+      startExperienceTypewriter();
+    }
+  } else if (visibleRatio < 0.35) {
+    // User scrolled back up out of the interlude -> drop footer and reset cleanly
+    clearInterludeTimers();
+    interludePhase = "IDLE";
+    experienceInterlude.classList.remove("is-revealed");
+    if (twWord) twWord.textContent = "";
+    if (twDots) twDots.classList.remove("is-active");
+    animateFooterTo(0, 520);
   }
 }
 
 function releaseInterludeAndScrollTo(targetEl) {
-  if (typewriterTimer) {
-    clearTimeout(typewriterTimer);
-    typewriterTimer = null;
-  }
+  clearInterludeTimers();
   interludePhase = "IDLE";
-  bypassInterludeUntil = Date.now() + 1000;
-  document.body.classList.remove("interlude-scroll-frozen");
-  animateFooterTo(0, 450);
+  if (experienceInterlude) {
+    experienceInterlude.classList.remove("is-revealed");
+  }
+  animateFooterTo(0, 480);
 
   if (targetEl) {
     targetEl.scrollIntoView({ behavior: "smooth" });
   }
 }
-
-function handleInterludeDirectionalInput(direction) {
-  // direction: 1 = scroll down / next, -1 = scroll up / prev
-  if (interludePhase === "IDLE") return false;
-
-  if (direction > 0) {
-    if (interludePhase === "FROZEN_READY") {
-      interludePhase = "FOOTER_OPEN";
-      // Automatically slide up the frosted glass footer & blur the centered experience page behind it
-      animateFooterTo(1, 820);
-    }
-    return true;
-  }
-
-  if (direction < 0) {
-    if (interludePhase === "FOOTER_OPEN") {
-      interludePhase = "FROZEN_READY";
-      animateFooterTo(0, 620);
-    } else if (interludePhase === "FROZEN_READY") {
-      exitInterludeUpToContact();
-    }
-    return true;
-  }
-
-  return false;
-}
-
-function checkInterludeOnScroll() {
-  if (!experienceInterlude) return;
-  if (Date.now() < bypassInterludeUntil) return;
-
-  const rect = experienceInterlude.getBoundingClientRect();
-  if (interludePhase === "IDLE") {
-    if (rect.top <= window.innerHeight * 0.25) {
-      enterExperienceInterlude();
-    }
-  } else if (window.scrollY < experienceInterlude.offsetTop - 90) {
-    // External jump scrolled above interlude
-    interludePhase = "IDLE";
-    document.body.classList.remove("interlude-scroll-frozen");
-    animateFooterTo(0, 350);
-  }
-}
-
-window.addEventListener(
-  "wheel",
-  (e) => {
-    if (interludePhase === "IDLE") return;
-    e.preventDefault();
-    if (Math.abs(e.deltaY) < 4) return;
-    handleInterludeDirectionalInput(e.deltaY > 0 ? 1 : -1);
-  },
-  { passive: false }
-);
-
-window.addEventListener(
-  "touchstart",
-  (e) => {
-    if (e.touches.length === 1) {
-      lastTouchY = e.touches[0].clientY;
-    }
-  },
-  { passive: true }
-);
-
-window.addEventListener(
-  "touchmove",
-  (e) => {
-    if (interludePhase === "IDLE" || lastTouchY === null || e.touches.length !== 1) return;
-    e.preventDefault();
-    const currentTouchY = e.touches[0].clientY;
-    const dy = lastTouchY - currentTouchY;
-    if (Math.abs(dy) > 18) {
-      lastTouchY = currentTouchY;
-      handleInterludeDirectionalInput(dy > 0 ? 1 : -1);
-    }
-  },
-  { passive: false }
-);
-
-window.addEventListener("keydown", (e) => {
-  if (interludePhase === "IDLE") return;
-  if (["ArrowDown", "PageDown", " "].includes(e.key)) {
-    e.preventDefault();
-    handleInterludeDirectionalInput(1);
-  } else if (["ArrowUp", "PageUp"].includes(e.key)) {
-    e.preventDefault();
-    handleInterludeDirectionalInput(-1);
-  } else if (e.key === "Home") {
-    e.preventDefault();
-    releaseInterludeAndScrollTo(document.getElementById("top"));
-  }
-});
 
 [sheetBackToTop, footerBrandTop].forEach((el) => {
   if (!el) return;
@@ -1007,6 +976,7 @@ if (sheetCopyEmailBtn) {
    GLOBAL EVENTS & INIT
    ========================================================= */
 function handleScrollTick() {
+  updateSectionSlideReveals();
   updateActiveSectionIndicators();
   updatePillModeOnScroll();
   checkInterludeOnScroll();
@@ -1023,6 +993,7 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("scroll", handleScrollTick, { passive: true });
 window.addEventListener("resize", () => {
+  updateSectionSlideReveals();
   updatePillModeOnScroll();
   checkInterludeOnScroll();
 }, { passive: true });
