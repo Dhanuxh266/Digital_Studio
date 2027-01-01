@@ -5,29 +5,6 @@ const STUDIO_WORK = [
   {
     id: 0,
     index: "WORK 01 / 05",
-    name: "BLUSH & BUFF",
-    category: "WEB",
-    domainLabel: "WEB PAGE • LIVE",
-    format: "LIVE",
-    visualType: "web-live",
-    subtitle: "Responsive Beauty Service Web Platform",
-    description:
-      "Live responsive web platform built with clean UI/UX, client-side validation, Content Security Policy (CSP), and direct customer contact integration.",
-    stack: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Responsive UI/UX",
-      "CSP & Web Security"
-    ],
-    liveUrl: "https://blush-and-buff.vercel.app/",
-    repoUrl: "",
-    presetService: DEFAULT_SERVICE,
-    hasPreviewModal: false
-  },
-  {
-    id: 1,
-    index: "WORK 02 / 05",
     name: "FRESHMART",
     category: "WEB",
     domainLabel: "GROCERY STOREFRONT & POS",
@@ -45,18 +22,17 @@ const STUDIO_WORK = [
     ],
     liveUrl: "https://retailer-website.vercel.app/",
     repoUrl: "https://github.com/Dhanuxh266/Retailer_Website",
-    presetService: DEFAULT_SERVICE,
-    hasPreviewModal: false
+    presetService: DEFAULT_SERVICE
   },
   {
-    id: 2,
-    index: "WORK 03 / 05",
-    name: "IRONPULSE",
+    id: 1,
+    index: "WORK 02 / 05",
+    name: "GYM AUTOMATION",
     category: "WEB",
-    domainLabel: "GYM AUTOMATION & QR SYSTEM",
+    domainLabel: "IRONPULSE • QR CHECK-IN",
     format: "LIVE + REPO",
-    visualType: "ironpulse",
-    subtitle: "Automated Gym Management & QR Check-In Platform",
+    visualType: "gym-automation",
+    subtitle: "Automated Gym Management & QR Attendance Platform",
     description:
       "Full-stack gym automation platform featuring automated QR-code attendance check-ins, membership lifecycle tracking across 100+ member records, and role-based access control backed by PostgreSQL/Supabase.",
     stack: [
@@ -68,60 +44,83 @@ const STUDIO_WORK = [
     ],
     liveUrl: "https://ironpulse-gym-fitness.vercel.app/",
     repoUrl: "https://github.com/Dhanuxh266/gym_pulse_setup",
-    presetService: DEFAULT_SERVICE,
-    hasPreviewModal: false
+    presetService: DEFAULT_SERVICE
+  },
+  {
+    id: 2,
+    index: "WORK 03 / 05",
+    name: "MEGHDRISHTI",
+    category: "AI",
+    domainLabel: "WEATHER ML & EARLY WARNING",
+    format: "ML SYSTEM",
+    visualType: "meghdrishti",
+    subtitle: "Predictive Weather Intelligence & Early Warning Dashboard",
+    description:
+      "Predictive machine learning pipeline built with Random Forest and XGBoost across 1,000+ processed weather records, automated Pandas/NumPy/PostgreSQL preprocessing, and a sub-second Flask alert dashboard.",
+    stack: [
+      "Python & Flask",
+      "Scikit-learn",
+      "Random Forest & XGBoost",
+      "Pandas & NumPy",
+      "PostgreSQL"
+    ],
+    liveUrl: "",
+    repoUrl: "",
+    presetService: DEFAULT_SERVICE
   },
   {
     id: 3,
     index: "WORK 04 / 05",
-    name: "MONOCHROME CARD & QR SERIES",
-    category: "CARD",
-    domainLabel: "BUSINESS & PROMO CARDS",
-    format: "PRINT / QR",
-    visualType: "card-series",
-    subtitle: "Minimal Identity & Promotional Card Layouts",
+    name: "BLUSH & BUFF",
+    category: "WEB",
+    domainLabel: "BEAUTY PLATFORM • LIVE",
+    format: "LIVE",
+    visualType: "web-live",
+    subtitle: "Responsive Beauty Service Web Platform",
     description:
-      "High-contrast business and promotional card system engineered with balanced typography, clean print alignment, and QR code integration for direct URL access.",
+      "Live responsive web platform built with clean UI/UX, client-side validation, Content Security Policy (CSP), and direct customer booking integration.",
     stack: [
-      "Business Card Layout",
-      "Promo Card Design",
-      "QR Code Integration",
-      "Print Alignment",
-      "Minimal Typography"
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive UI/UX",
+      "CSP & Web Security"
     ],
-    liveUrl: "",
+    liveUrl: "https://blush-and-buff.vercel.app/",
     repoUrl: "",
-    presetService: "Business / Promo Card Design",
-    hasPreviewModal: true
+    presetService: DEFAULT_SERVICE
   },
   {
     id: 4,
     index: "WORK 05 / 05",
-    name: "SOLO WEB & DRAFT ARCHITECTURE",
-    category: "WEB",
-    domainLabel: "WEB APPLICATION / PAGE",
-    format: "SYSTEM",
-    visualType: "draft-arch",
-    subtitle: "Interactive Dark-Theme Web System with Direct Email Drafts",
+    name: "SMARTPROCTOR",
+    category: "AI",
+    domainLabel: "AI EXAM INTEGRITY",
+    format: "AI + WEB",
+    visualType: "smartproctor",
+    subtitle: "Automated Assessment Monitoring & Proctoring System",
     description:
-      "Minimal responsive web interface featuring reveal navigation, scroll-aware pill dock, and zero-backend email draft composition.",
+      "Browser-safe proctoring and assessment monitoring architecture combining real-time session integrity signals, automated event flagging, and clean reviewer dashboards.",
     stack: [
-      "Responsive Web UI",
-      "Reveal Navigation",
-      "Direct Mailto Drafts",
-      "Strict CSP"
+      "Python & Flask",
+      "JavaScript",
+      "Computer Vision Signals",
+      "Session Integrity",
+      "REST APIs"
     ],
     liveUrl: "",
     repoUrl: "",
-    presetService: DEFAULT_SERVICE,
-    hasPreviewModal: false
+    presetService: DEFAULT_SERVICE
   }
 ];
 
 let activeWorkId = 0;
 let activeFilter = "ALL";
 let selectedService = DEFAULT_SERVICE;
+let workSwapTimer = null;
 
+const workInspector = document.getElementById("workInspector");
+const workSwapBody = document.getElementById("workSwapBody");
 const workIndexList = document.getElementById("workIndexList");
 const inspectorVisual = document.getElementById("inspectorVisual");
 const inspectorIndex = document.getElementById("inspectorIndex");
@@ -150,48 +149,15 @@ function selectServiceAndScroll(serviceName) {
 
   const contactSection = document.getElementById("contact");
   if (contactSection) {
-    contactSection.scrollIntoView({ behavior: "smooth" });
+    releaseInterludeAndScrollTo(contactSection);
   }
 }
 
 /* =========================================================
-   WORK INSPECTOR VISUALS & TABLE
+   WORK INSPECTOR VISUALS, SWAP TRANSITION & MOBILE SCROLL
    ========================================================= */
 function renderInspectorVisual(visualType) {
   if (!inspectorVisual) return;
-
-  if (visualType === "web-live") {
-    inspectorVisual.innerHTML = `
-      <div class="work-vis-browser">
-        <div class="work-vis-bar">
-          <div class="safari-dots"><span></span><span></span><span></span></div>
-          <div class="work-vis-url">
-            <span class="live-pulse"></span>
-            <span>blush-and-buff.vercel.app</span>
-          </div>
-          <span class="work-vis-badge">CSP OK</span>
-        </div>
-        <div class="work-vis-body">
-          <div class="work-vis-hero">
-            <span class="vis-kicker">STUDIO BOOKING // LIVE</span>
-            <div class="vis-heading">BLUSH & BUFF</div>
-            <div class="vis-bars"><span></span><span></span></div>
-          </div>
-          <div class="work-vis-cards">
-            <div class="vis-mini-tile"><span>01</span><em>SKIN & CARE</em></div>
-            <div class="vis-mini-tile"><span>02</span><em>BOOK SLOT ↗</em></div>
-          </div>
-        </div>
-        <div class="work-vis-phone">
-          <div class="phone-notch"></div>
-          <div class="phone-line-lg"></div>
-          <div class="phone-line-sm"></div>
-          <div class="phone-btn">BOOK</div>
-        </div>
-      </div>
-    `;
-    return;
-  }
 
   if (visualType === "freshmart") {
     inspectorVisual.innerHTML = `
@@ -206,7 +172,7 @@ function renderInspectorVisual(visualType) {
         </div>
         <div class="work-vis-body">
           <div class="work-vis-hero">
-            <span class="vis-kicker">STOREFRONT & POS // 100+ SKUS</span>
+            <span class="vis-kicker">STOREFRONT &amp; POS // 100+ SKUS</span>
             <div class="vis-heading">FRESHMART</div>
             <div class="vis-bars"><span></span><span></span></div>
           </div>
@@ -226,7 +192,7 @@ function renderInspectorVisual(visualType) {
     return;
   }
 
-  if (visualType === "ironpulse") {
+  if (visualType === "gym-automation") {
     inspectorVisual.innerHTML = `
       <div class="work-vis-browser">
         <div class="work-vis-bar">
@@ -240,7 +206,7 @@ function renderInspectorVisual(visualType) {
         <div class="work-vis-body">
           <div class="work-vis-hero">
             <span class="vis-kicker">GYM AUTOMATION // RBAC</span>
-            <div class="vis-heading">IRONPULSE</div>
+            <div class="vis-heading">GYM AUTOMATION</div>
             <div class="vis-bars"><span></span><span></span></div>
           </div>
           <div class="work-vis-cards">
@@ -259,33 +225,54 @@ function renderInspectorVisual(visualType) {
     return;
   }
 
-  if (visualType === "card-series") {
+  if (visualType === "meghdrishti") {
     inspectorVisual.innerHTML = `
-      <div class="work-vis-cards-stage">
-        <div class="vis-print-card vis-card-back">
-          <div class="vis-card-top">
-            <span>SCAN TO CONNECT</span>
-            <span>300 DPI</span>
-          </div>
-          <div class="vis-qr-grid">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-          <span class="vis-card-foot">HTTPS://DOMAIN.COM</span>
+      <div class="work-vis-arch">
+        <div class="arch-node">
+          <span class="arch-tag">ML PIPELINE</span>
+          <strong>RANDOM FOREST + XGBOOST</strong>
         </div>
+        <div class="arch-connector">
+          <span>1,000+ RECORDS</span>
+          <div class="arch-line"></div>
+          <span>&lt;1S ALERTS</span>
+        </div>
+        <div class="arch-node arch-node-highlight">
+          <span class="arch-tag">WEATHER INTEL</span>
+          <strong>MEGHDRISHTI FLASK DASHBOARD</strong>
+        </div>
+      </div>
+    `;
+    return;
+  }
 
-        <div class="vis-print-card vis-card-front">
-          <div class="metallic-sheen"></div>
-          <div class="vis-card-top">
-            <span>STUDIO // PRINT</span>
-            <span>▪▪</span>
+  if (visualType === "web-live") {
+    inspectorVisual.innerHTML = `
+      <div class="work-vis-browser">
+        <div class="work-vis-bar">
+          <div class="safari-dots"><span></span><span></span><span></span></div>
+          <div class="work-vis-url">
+            <span class="live-pulse"></span>
+            <span>blush-and-buff.vercel.app</span>
           </div>
-          <div class="vis-card-headline">BUILDING WEB APPS<br/>THAT SCALE</div>
-          <div class="vis-card-foot">
-            <span>WEB • UI • QR</span>
-            <span>MUMBAI</span>
+          <span class="work-vis-badge">CSP OK</span>
+        </div>
+        <div class="work-vis-body">
+          <div class="work-vis-hero">
+            <span class="vis-kicker">STUDIO BOOKING // LIVE</span>
+            <div class="vis-heading">BLUSH &amp; BUFF</div>
+            <div class="vis-bars"><span></span><span></span></div>
           </div>
+          <div class="work-vis-cards">
+            <div class="vis-mini-tile"><span>01</span><em>SKIN &amp; CARE</em></div>
+            <div class="vis-mini-tile"><span>02</span><em>BOOK SLOT ↗</em></div>
+          </div>
+        </div>
+        <div class="work-vis-phone">
+          <div class="phone-notch"></div>
+          <div class="phone-line-lg"></div>
+          <div class="phone-line-sm"></div>
+          <div class="phone-btn">BOOK</div>
         </div>
       </div>
     `;
@@ -295,23 +282,23 @@ function renderInspectorVisual(visualType) {
   inspectorVisual.innerHTML = `
     <div class="work-vis-arch">
       <div class="arch-node">
-        <span class="arch-tag">UI LAYER</span>
-        <strong>REVEAL NAV + GLASS SHEET</strong>
+        <span class="arch-tag">SIGNAL LAYER</span>
+        <strong>SESSION + FOCUS TELEMETRY</strong>
       </div>
       <div class="arch-connector">
-        <span>CSP</span>
+        <span>INTEGRITY</span>
         <div class="arch-line"></div>
-        <span>0-BACKEND</span>
+        <span>AUTO-FLAG</span>
       </div>
       <div class="arch-node arch-node-highlight">
-        <span class="arch-tag">ACTION ENGINE</span>
-        <strong>MAILTO:// DRAFT COMPOSER ↗</strong>
+        <span class="arch-tag">REVIEW ENGINE</span>
+        <strong>SMARTPROCTOR DASHBOARD</strong>
       </div>
     </div>
   `;
 }
 
-function renderInspector(item) {
+function populateInspectorContent(item) {
   if (!item) return;
 
   renderInspectorVisual(item.visualType);
@@ -351,15 +338,6 @@ function renderInspector(item) {
     inspectorActions.appendChild(repoLink);
   }
 
-  if (item.hasPreviewModal) {
-    const previewBtn = document.createElement("button");
-    previewBtn.type = "button";
-    previewBtn.className = "action-link";
-    previewBtn.textContent = "INSPECT CARD SPEC";
-    previewBtn.addEventListener("click", () => openPreviewModal(item));
-    inspectorActions.appendChild(previewBtn);
-  }
-
   const draftBtn = document.createElement("button");
   draftBtn.type = "button";
   draftBtn.className = "action-link";
@@ -368,7 +346,32 @@ function renderInspector(item) {
   inspectorActions.appendChild(draftBtn);
 }
 
-function renderWorkTable() {
+function renderInspector(item, animateSwap = false) {
+  if (!item) return;
+
+  if (!animateSwap || !workSwapBody) {
+    populateInspectorContent(item);
+    return;
+  }
+
+  clearTimeout(workSwapTimer);
+  workSwapBody.classList.add("is-swapping-out");
+  workSwapTimer = setTimeout(() => {
+    populateInspectorContent(item);
+    requestAnimationFrame(() => {
+      workSwapBody.classList.remove("is-swapping-out");
+    });
+  }, 160);
+}
+
+function scrollToInspectorOnMobile() {
+  if (!workInspector) return;
+  if (window.innerWidth <= 960) {
+    workInspector.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function renderWorkTable(animateSwap = false) {
   const filtered =
     activeFilter === "ALL"
       ? STUDIO_WORK
@@ -380,14 +383,14 @@ function renderWorkTable() {
 
   workIndexList.replaceChildren();
 
-  filtered.forEach((item) => {
+  filtered.forEach((item, idx) => {
     const li = document.createElement("li");
     li.className = item.id === activeWorkId ? "work-row active" : "work-row";
     li.tabIndex = 0;
 
     const nameSpan = document.createElement("span");
     nameSpan.className = "work-row-name";
-    nameSpan.textContent = item.name;
+    nameSpan.textContent = `${idx + 1}. ${item.name}`;
 
     const metaSpan = document.createElement("span");
     metaSpan.className = "work-row-meta";
@@ -400,9 +403,11 @@ function renderWorkTable() {
     li.append(nameSpan, metaSpan, statusSpan);
 
     const activateRow = () => {
+      const changed = activeWorkId !== item.id;
       activeWorkId = item.id;
-      renderInspector(item);
-      renderWorkTable();
+      renderWorkTable(false);
+      renderInspector(item, changed);
+      scrollToInspectorOnMobile();
     };
 
     li.addEventListener("click", activateRow);
@@ -418,7 +423,7 @@ function renderWorkTable() {
 
   const current = STUDIO_WORK.find((item) => item.id === activeWorkId) || filtered[0];
   if (current) {
-    renderInspector(current);
+    renderInspector(current, animateSwap);
   }
 }
 
@@ -427,14 +432,69 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeFilter = btn.dataset.filter || "ALL";
-    renderWorkTable();
+    renderWorkTable(true);
+  });
+});
+
+/* =========================================================
+   0.28s SERVICE FLIP CARDS
+   ========================================================= */
+document.querySelectorAll(".service-flip-card").forEach((card) => {
+  const toggleFlip = () => {
+    const flipped = card.classList.toggle("is-flipped");
+    card.setAttribute("aria-pressed", String(flipped));
+  };
+
+  card.addEventListener("click", (e) => {
+    if (e.target.closest(".preset-trigger")) return;
+    toggleFlip();
+  });
+
+  card.addEventListener("keydown", (e) => {
+    if (e.target.closest(".preset-trigger")) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFlip();
+    }
   });
 });
 
 document.querySelectorAll("[data-preset-service]").forEach((btn) => {
-  btn.addEventListener("click", () => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
     closePreviewModal();
     selectServiceAndScroll(btn.dataset.presetService || DEFAULT_SERVICE);
+  });
+});
+
+/* =========================================================
+   DYNAMIC PROCESS HOVER / TAP WITH 10% BG BLUR
+   ========================================================= */
+const processSection = document.getElementById("process");
+const processGrid = document.getElementById("processGrid");
+const processSteps = document.querySelectorAll(".process-step");
+
+function syncProcessFocusState() {
+  if (!processGrid || !processSection) return;
+  const anyActive = Array.from(processSteps).some(
+    (step) => step.matches(":hover") || step.matches(":focus-within") || step.classList.contains("is-active")
+  );
+  processGrid.classList.toggle("has-active-step", anyActive);
+  processSection.classList.toggle("has-step-focus", anyActive);
+}
+
+processSteps.forEach((step) => {
+  step.addEventListener("mouseenter", syncProcessFocusState);
+  step.addEventListener("mouseleave", syncProcessFocusState);
+  step.addEventListener("focusin", syncProcessFocusState);
+  step.addEventListener("focusout", syncProcessFocusState);
+  step.addEventListener("click", () => {
+    const wasActive = step.classList.contains("is-active");
+    processSteps.forEach((s) => s.classList.remove("is-active"));
+    if (!wasActive) {
+      step.classList.add("is-active");
+    }
+    syncProcessFocusState();
   });
 });
 
@@ -444,17 +504,6 @@ document.querySelectorAll("[data-preset-service]").forEach((btn) => {
 const previewModal = document.getElementById("previewModal");
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalCloseBtn = document.getElementById("modalCloseBtn");
-const modalTitle = document.getElementById("modalTitle");
-const modalDesc = document.getElementById("modalDesc");
-
-function openPreviewModal(item) {
-  if (!previewModal) return;
-  if (modalTitle) modalTitle.textContent = item.name;
-  if (modalDesc) modalDesc.textContent = item.description;
-  previewModal.hidden = false;
-  document.body.classList.add("modal-open");
-  if (modalCloseBtn) modalCloseBtn.focus();
-}
 
 function closePreviewModal() {
   if (!previewModal || previewModal.hidden) return;
@@ -466,13 +515,14 @@ if (modalBackdrop) modalBackdrop.addEventListener("click", closePreviewModal);
 if (modalCloseBtn) modalCloseBtn.addEventListener("click", closePreviewModal);
 
 /* =========================================================
-   DIRECT EMAIL DRAFT BUILDER
+   MINIMAL EMAIL CONNECTION STUDIO
    ========================================================= */
 const draftForm = document.getElementById("draftBuilderForm");
 const clientNameInput = document.getElementById("clientNameInput");
 const timelineSelect = document.getElementById("timelineSelect");
 const projectNotesInput = document.getElementById("projectNotesInput");
 const copyDraftBtn = document.getElementById("copyDraftBtn");
+const copyEmailChipBtn = document.getElementById("copyEmailChipBtn");
 const draftFeedback = document.getElementById("draftFeedback");
 
 document.querySelectorAll("#serviceSelector .choice-chip").forEach((chip) => {
@@ -543,15 +593,46 @@ if (copyDraftBtn) {
     const formatted = `To: ${STUDIO_EMAIL}\nSubject: ${subject}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(formatted);
-      showDraftFeedback("DRAFT COPIED — READY TO PASTE INTO GMAIL OR ANY MAIL APP.");
+      showDraftFeedback("BRIEF COPIED — READY TO PASTE INTO YOUR MAIL APP.");
     } catch {
       showDraftFeedback(`SEND DIRECTLY TO: ${STUDIO_EMAIL}`);
     }
   });
 }
 
+if (copyEmailChipBtn) {
+  copyEmailChipBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(STUDIO_EMAIL);
+      copyEmailChipBtn.textContent = "COPIED ✓";
+      showDraftFeedback(`COPIED ${STUDIO_EMAIL}`);
+    } catch {
+      copyEmailChipBtn.textContent = STUDIO_EMAIL;
+    }
+    setTimeout(() => {
+      copyEmailChipBtn.textContent = "COPY ADDRESS";
+    }, 2400);
+  });
+}
+
 /* =========================================================
-   REVEAL NAVIGATION & POST-HERO AUTO-CENTER 3-PART PILL
+   HERO 7-SHADE PRISM SUNLIGHT BEAM MOTION & VANISH
+   ========================================================= */
+const heroStage = document.getElementById("top");
+
+function updateHeroPrismBeam() {
+  if (!heroStage) return;
+  const heroH = Math.max(400, heroStage.offsetHeight);
+  const progress = Math.max(0, Math.min(1, window.scrollY / (heroH * 0.72)));
+  const shiftPx = progress * 160;
+  const opacity = Math.max(0, 1 - progress * 1.15);
+
+  document.documentElement.style.setProperty("--hero-beam-shift", `${shiftPx.toFixed(1)}px`);
+  document.documentElement.style.setProperty("--hero-beam-opacity", opacity.toFixed(3));
+}
+
+/* =========================================================
+   REVEAL NAVIGATION & UNIFORM-FONT 3-PART PILL
    ========================================================= */
 const revealNavPanel = document.getElementById("revealNavPanel");
 const revealMenuToggle = document.getElementById("revealMenuToggle");
@@ -562,7 +643,6 @@ const pillSectionCircle = document.getElementById("pillSectionCircle");
 const pillSectionSvg = document.getElementById("pillSectionSvg");
 const pillWhiteBadge = document.getElementById("pillWhiteBadge");
 const pillSectionName = document.getElementById("pillSectionName");
-const heroStage = document.getElementById("top");
 
 const revealLinks = document.querySelectorAll(".reveal-link[data-section]");
 const trackedSections = ["top", "services", "work", "process", "contact"]
@@ -571,23 +651,23 @@ const trackedSections = ["top", "services", "work", "process", "contact"]
 
 const SECTION_META = {
   top: {
-    label: "OVERVIEW",
+    label: "Overview",
     svg: '<path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" />'
   },
   services: {
-    label: "SERVICES",
+    label: "Services",
     svg: '<rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" />'
   },
   work: {
-    label: "WORK",
+    label: "Work",
     svg: '<rect x="2.5" y="4.5" width="19" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 18.5V21" />'
   },
   process: {
-    label: "PROCESS",
+    label: "Process",
     svg: '<path d="M4 7h11" /><path d="M12 4l3 3-3 3" /><path d="M20 17H9" /><path d="M12 14l-3 3 3 3" />'
   },
   contact: {
-    label: "CONTACT",
+    label: "Contact",
     svg: '<rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" />'
   }
 };
@@ -773,7 +853,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* =========================================================
-   INTERLUDE ("experience...") AT 50% + 1.5s AUTO FOOTER SLIDE
+   UNIFIED TYPEWRITER PRE-ANIMATION (1s) + ONE-SCROLL-UP VANISH
    ========================================================= */
 const experienceInterlude = document.getElementById("experienceInterlude");
 const twWord = document.getElementById("twWord");
@@ -787,20 +867,21 @@ const sheetBackToTop = document.getElementById("sheetBackToTop");
 const footerBrandTop = document.getElementById("footerBrandTop");
 
 const INTERLUDE_WORD = "experience";
-const FOOTER_AUTO_DELAY_MS = 1500;
+const FOOTER_AUTO_DELAY_MS = 1000; // 1s unified pre-animation delay
 
 let interludePhase = "IDLE"; // "IDLE" | "TYPING" | "WAITING_FOOTER" | "FOOTER_OPEN"
 let typewriterTimer = null;
 let footerDelayTimer = null;
 let currentFooterP = 0;
 let footerTweenRaf = null;
+let bypassInterludeUntil = 0;
+let lastTouchY = null;
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
 }
 
 function applyFooterVars() {
-  // Sun glare triggers once >= 75% of the footer sheet is scrolled up
   const sunGlare = clamp01((currentFooterP - 0.75) / 0.25);
 
   document.documentElement.style.setProperty("--footer-p", currentFooterP.toFixed(4));
@@ -817,7 +898,7 @@ function applyFooterVars() {
   document.body.classList.toggle("footer-sheet-open", currentFooterP > 0.25);
 }
 
-function animateFooterTo(target, duration = 880) {
+function animateFooterTo(target, duration = 840) {
   if (footerTweenRaf) {
     cancelAnimationFrame(footerTweenRaf);
     footerTweenRaf = null;
@@ -876,22 +957,22 @@ function startExperienceTypewriter() {
       twWord.textContent = INTERLUDE_WORD.slice(0, charIndex);
     }
     if (charIndex < INTERLUDE_WORD.length) {
-      typewriterTimer = setTimeout(typeNext, 80);
+      typewriterTimer = setTimeout(typeNext, 75);
     } else {
       if (twDots) twDots.classList.add("is-active");
       interludePhase = "WAITING_FOOTER";
 
-      // After 1.5s delay, slide the frosted glass footer up automatically and blur the page behind
+      // Unified 1s pre-animation delay -> footer slides up automatically
       footerDelayTimer = setTimeout(() => {
         if (interludePhase === "WAITING_FOOTER") {
           interludePhase = "FOOTER_OPEN";
-          animateFooterTo(1, 900);
+          animateFooterTo(1, 860);
         }
       }, FOOTER_AUTO_DELAY_MS);
     }
   }
 
-  typewriterTimer = setTimeout(typeNext, 120);
+  typewriterTimer = setTimeout(typeNext, 100);
 }
 
 function getInterludeVisibleRatio() {
@@ -903,41 +984,105 @@ function getInterludeVisibleRatio() {
   return denom > 0 ? visiblePx / denom : 0;
 }
 
+function dismissFooterInOneScrollUp() {
+  clearInterludeTimers();
+  interludePhase = "IDLE";
+  bypassInterludeUntil = Date.now() + 950;
+  if (experienceInterlude) {
+    experienceInterlude.classList.remove("is-revealed");
+  }
+  if (twWord) twWord.textContent = "";
+  if (twDots) twDots.classList.remove("is-active");
+  animateFooterTo(0, 440);
+
+  const contactEl = document.getElementById("contact");
+  if (contactEl) {
+    contactEl.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
 function checkInterludeOnScroll() {
   if (!experienceInterlude) return;
+  if (Date.now() < bypassInterludeUntil) return;
+
   const visibleRatio = getInterludeVisibleRatio();
 
   if (interludePhase === "IDLE") {
-    // Start typing once >= 50% of the interlude page loads into view (natural scroll, no cut)
     if (visibleRatio >= 0.5) {
       interludePhase = "TYPING";
       experienceInterlude.classList.add("is-revealed");
       startExperienceTypewriter();
     }
   } else if (visibleRatio < 0.35) {
-    // User scrolled back up out of the interlude -> drop footer and reset cleanly
     clearInterludeTimers();
     interludePhase = "IDLE";
     experienceInterlude.classList.remove("is-revealed");
     if (twWord) twWord.textContent = "";
     if (twDots) twDots.classList.remove("is-active");
-    animateFooterTo(0, 520);
+    animateFooterTo(0, 440);
   }
 }
 
 function releaseInterludeAndScrollTo(targetEl) {
   clearInterludeTimers();
   interludePhase = "IDLE";
+  bypassInterludeUntil = Date.now() + 1000;
   if (experienceInterlude) {
     experienceInterlude.classList.remove("is-revealed");
   }
-  animateFooterTo(0, 480);
+  if (twWord) twWord.textContent = "";
+  if (twDots) twDots.classList.remove("is-active");
+  animateFooterTo(0, 440);
 
   if (targetEl) {
     targetEl.scrollIntoView({ behavior: "smooth" });
   }
 }
 
+// Single upward scroll gesture makes the footer vanish cleanly in one scroll up
+window.addEventListener(
+  "wheel",
+  (e) => {
+    if (interludePhase === "FOOTER_OPEN" && e.deltaY < -6) {
+      e.preventDefault();
+      dismissFooterInOneScrollUp();
+    }
+  },
+  { passive: false }
+);
+
+window.addEventListener(
+  "touchstart",
+  (e) => {
+    if (e.touches.length === 1) {
+      lastTouchY = e.touches[0].clientY;
+    }
+  },
+  { passive: true }
+);
+
+window.addEventListener(
+  "touchmove",
+  (e) => {
+    if (interludePhase !== "FOOTER_OPEN" || lastTouchY === null || e.touches.length !== 1) return;
+    const dy = e.touches[0].clientY - lastTouchY;
+    if (dy > 24) {
+      e.preventDefault();
+      lastTouchY = null;
+      dismissFooterInOneScrollUp();
+    }
+  },
+  { passive: false }
+);
+
+window.addEventListener("keydown", (e) => {
+  if (interludePhase === "FOOTER_OPEN" && (e.key === "ArrowUp" || e.key === "PageUp")) {
+    e.preventDefault();
+    dismissFooterInOneScrollUp();
+  }
+});
+
+// Working navigation inside footer (sections, projects, back to top)
 [sheetBackToTop, footerBrandTop].forEach((el) => {
   if (!el) return;
   el.addEventListener("click", (e) => {
@@ -948,11 +1093,26 @@ function releaseInterludeAndScrollTo(targetEl) {
 
 document.querySelectorAll(".footer-col-link[href^='#']").forEach((link) => {
   link.addEventListener("click", (e) => {
-    const targetId = link.getAttribute("href");
-    if (!targetId) return;
-    const targetEl = document.querySelector(targetId);
+    e.preventDefault();
+    if (link.dataset.workId !== undefined) {
+      const targetId = Number(link.dataset.workId);
+      const item = STUDIO_WORK.find((w) => w.id === targetId);
+      if (item) {
+        activeFilter = "ALL";
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.filter === "ALL");
+        });
+        activeWorkId = item.id;
+        renderWorkTable(false);
+        renderInspector(item, false);
+      }
+      releaseInterludeAndScrollTo(document.getElementById("work"));
+      return;
+    }
+
+    const href = link.getAttribute("href");
+    const targetEl = href ? document.querySelector(href) : null;
     if (targetEl) {
-      e.preventDefault();
       releaseInterludeAndScrollTo(targetEl);
     }
   });
@@ -976,6 +1136,7 @@ if (sheetCopyEmailBtn) {
    GLOBAL EVENTS & INIT
    ========================================================= */
 function handleScrollTick() {
+  updateHeroPrismBeam();
   updateSectionSlideReveals();
   updateActiveSectionIndicators();
   updatePillModeOnScroll();
@@ -993,6 +1154,7 @@ document.addEventListener("keydown", (e) => {
 
 window.addEventListener("scroll", handleScrollTick, { passive: true });
 window.addEventListener("resize", () => {
+  updateHeroPrismBeam();
   updateSectionSlideReveals();
   updatePillModeOnScroll();
   checkInterludeOnScroll();
